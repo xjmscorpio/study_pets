@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>选择学习伙伴 - 学习宠物</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card choose-pet-card">
+            <h1>🐾 选择你的学习伙伴</h1>
+            <p class="auth-subtitle">第2步：挑选一位伙伴陪你一起成长</p>
+
+            {% if error %}
+            <div class="auth-error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" class="auth-form" id="petForm">
+                <div class="pet-detail-grid">
+                    {% for key, pet in pets.items() %}
+                    <label class="pet-detail-option">
+                        <input type="radio" name="pet_choice" value="{{ key }}" required>
+                        <div class="pet-detail-card">
+                            <div class="pet-detail-avatar">{{ pet.emoji }}</div>
+                            <div class="pet-detail-body">
+                                <h3 class="pet-detail-name">{{ pet.name }}</h3>
+                                <span class="pet-detail-gender">{{ pet.gender }}</span>
+                            </div>
+                            <div class="pet-detail-info">
+                                <div class="pet-detail-row">
+                                    <span class="pet-detail-label">物种</span>
+                                    <span class="pet-detail-value">{{ pet.species }}</span>
+                                </div>
+                                <div class="pet-detail-row">
+                                    <span class="pet-detail-label">性格</span>
+                                    <span class="pet-detail-value">{{ pet.personality }}</span>
+                                </div>
+                                <div class="pet-detail-row">
+                                    <span class="pet-detail-label">职业</span>
+                                    <span class="pet-detail-value">{{ pet.career_path[0] }} → {{ pet.career_path[-1] }}</span>
+                                </div>
+                                <p class="pet-detail-bio">“{{ pet.bio }}”</p>
+                            </div>
+                        </div>
+                    </label>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn-primary btn-large">🎁 领取TA，开始学习之旅！</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

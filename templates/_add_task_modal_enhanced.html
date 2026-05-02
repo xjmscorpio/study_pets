@@ -1,0 +1,42 @@
+<div class="modal-overlay" id="taskModal" style="display:none;">
+    <div class="modal-card add-task-modal">
+        <h3 id="modalTitle" class="add-modal-title">添加学习任务</h3>
+        <form method="POST" action="{{ url_for('api_task') }}" id="taskForm">
+            <input type="hidden" name="task_id" id="editTaskId">
+            <input type="hidden" name="subject" id="editSubjectHidden">
+
+            <div class="form-group">
+                <label>科目</label>
+                <select id="editSubject" required>
+                    <option value="">请选择科目</option>
+                    {% for subj in all_subjects %}
+                    <option value="{{ subj }}">{{ subj }}</option>
+                    {% endfor %}
+                    <option value="__custom__">➕ 自定义新科目</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="customSubjectGroup" style="display:none;">
+                <label>新科目名称</label>
+                <input type="text" id="customSubjectInput" placeholder="输入新科目名">
+            </div>
+
+            <div class="form-group">
+                <label>任务名称</label>
+                <input type="text" name="task_name" id="editTaskName" placeholder="如：课文朗读" required>
+            </div>
+
+            <div class="form-group">
+                <label>预计时长（分钟）</label>
+                <input type="number" name="target_minutes" id="editTargetMinutes" value="20" min="1" required>
+            </div>
+
+            <input type="hidden" name="icon" id="editIcon" value="📖">
+
+            <div class="modal-btn-group">
+                <button type="button" class="btn-cancel" onclick="closeTaskModal()">取消</button>
+                <button type="submit" class="btn-primary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,21 @@
+<!-- 学习完成/签到通用祝贺弹窗 -->
+<div class="modal-overlay" id="congratsModal" style="display:none;">
+    <div class="modal-card congrats-card">
+        <img id="congratsImage" src="{{ url_for('static', filename='images/Congratulations.png') }}"
+             alt="恭喜" class="congrats-img">
+        <div class="reward-card">
+            <p class="reward-title">获得奖励</p>
+            <div class="reward-details">
+                <div class="reward-item">
+                    <span class="reward-label">获得道具</span>
+                    <span class="reward-value" id="rewardExp">🎁</span>
+                </div>
+                <div class="reward-item">
+                    <span class="reward-label">好感度</span>
+                    <span class="reward-value" id="rewardMood">+2</span>
+                </div>
+            </div>
+            <button id="congratsCloseBtn" class="reward-btn" onclick="closeCongratsModal()">领取奖励</button>
+        </div>
+    </div>
+</div>

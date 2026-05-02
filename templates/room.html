@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>伴伴的房间 - 猫咪伴学</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="room-page">
+    <div class="room-full">
+        <!-- 背景图层 -->
+        <div class="room-bg"></div>
+
+        <!-- 顶部状态卡片组 -->
+        <div class="room-top-stats">
+            <div class="top-stat-card">
+                <span class="top-stat-emoji">❤️</span>
+                <div class="top-stat-bar-bg"><div class="top-stat-bar-fill health-fill" style="width: {{ cat.health }}%;"></div></div>
+                <span class="top-stat-value">{{ cat.health }}</span>
+            </div>
+            <div class="top-stat-card">
+                <span class="top-stat-emoji">🍖</span>
+                <div class="top-stat-bar-bg"><div class="top-stat-bar-fill hunger-fill" style="width: {{ cat.hunger }}%;"></div></div>
+                <span class="top-stat-value">{{ cat.hunger }}</span>
+            </div>
+            <div class="top-stat-card">
+                <span class="top-stat-emoji">💕</span>
+                <div class="top-stat-bar-bg"><div class="top-stat-bar-fill affection-fill" style="width: {{ cat.affection }}%;"></div></div>
+                <span class="top-stat-value">{{ cat.affection }}</span>
+            </div>
+        </div>
+
+        <!-- 内容层 -->
+        <div class="room-content">
+            <!-- 小猫展示区 -->
+            <div class="room-cat-area">
+                {% if cat.affection < 60 %}
+                <img src="{{ url_for('static', filename='images/cat_active/cat_leave.png') }}" alt="离家出走" class="room-cat-img">
+                {% elif cat.health < 80 %}
+                <img src="{{ url_for('static', filename='images/cat_active/cat_sick.png') }}" alt="生病" class="room-cat-img">
+                {% elif cat.hunger < 60 %}
+                <img src="{{ url_for('static', filename='images/cat_active/cat_hungry.png') }}" alt="饥饿" class="room-cat-img">
+                {% else %}
+                <img src="{{ url_for('static', filename='images/cat_active/cat_nap.png') }}" alt="{{ cat.name }}" class="room-cat-img">
+                {% endif %}
+            </div>
+
+            <!-- 心情气泡 -->
+            <div id="moodBubble" class="mood-bubble" style="display: none;"></div>
+
+            <!-- 道具背包卡片 -->
+            <div class="room-backpack">
+                <a href="{{ url_for('home') }}" class="backpack-door">
+                    <div class="square-card">
+                        <img src="{{ url_for('static', filename='images/door.png') }}" alt="离开房间" class="door-img">
+                    </div>
+                </a>
+                <div class="backpack-items-row" id="backpackItemsRow">
+                    {% if items %}
+                        {% for item in items %}
+                        <div class="backpack-item-slot square-card" onclick="useItem('{{ item.item_name }}')">
+                            <img src="{{ url_for('static', filename='images/Props/' + item.icon) }}" class="backpack-item-img">
+                            <span class="backpack-item-count">{{ item.quantity }}</span>
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+                    {% set total_items = items|length if items else 0 %}
+                    {% for i in range(4 - total_items) %}
+                    <div class="backpack-item-slot square-card empty-slot">
+                        <span class="backpack-item-emoji"></span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 使用道具，触发动画与气泡
+        async function useItem(itemName) {
+            if (!confirm(`确定使用【${itemName}】吗？`)) return;
+            const formData = new FormData();
+            formData.append('item_name', itemName);
+            try {
+                const res = await fetch('/api/use-item', { method: 'POST', body: formData });
+                const data = await res.json();
+                if (data.success) {
+                    const catImg = document.querySelector('.room-cat-img');
+                    const bubble = document.getElementById('moodBubble');
+
+                    // 1. 淡出当前图片
+                    catImg.classList.add('fade-out');
+
+                    // 2. 等待淡出动画结束后，替换图片源并淡入
+                    setTimeout(() => {
+                        catImg.src = data.effect_image;
+                        // 新图片加载后移除淡出类，触发淡入
+                        catImg.onload = () => {
+                            catImg.classList.remove('fade-out');
+                        };
+                        // 如果图片已经缓存，onload可能不触发，保险起见也设置一个时间移除
+                        setTimeout(() => catImg.classList.remove('fade-out'), 5);
+                    }, 400); // 与CSS过渡时长一致
+
+                    // 3. 显示心情气泡
+                    bubble.textContent = data.mood_text;
+                    bubble.style.display = 'block';
+
+                    // 4. 更新顶部状态卡片
+                    updateStatCards(data);
+
+                    // 5. 更新背包
+                    updateBackpack(data.items);
+
+                    // 6. 2.5秒后恢复默认图片（平滑过渡回默认状态）
+                    setTimeout(() => {
+                        catImg.classList.add('fade-out');
+                        setTimeout(() => {
+                            // 根据最新状态选择默认图片
+                            let defaultImg = 'cat_nap.png';
+                            if (data.cat_affection < 60) defaultImg = 'cat_leave.png';
+                            else if (data.cat_health < 80) defaultImg = 'cat_sick.png';
+                            else if (data.cat_hunger < 60) defaultImg = 'cat_hungry.png';
+
+                            catImg.src = '/static/images/cat_active/' + defaultImg;
+                            catImg.onload = () => catImg.classList.remove('fade-out');
+                            setTimeout(() => catImg.classList.remove('fade-out'), 5);
+                        }, 400);
+                        // 隐藏气泡
+                        bubble.style.display = 'none';
+                    }, 2500);
+                } else {
+                    alert(data.error || '使用失败');
+                }
+            } catch (err) {
+                alert('网络开小差了～');
+            }
+        }
+
+        // 更新顶部三张状态卡片
+        function updateStatCards(data) {
+            const healthBar = document.querySelector('.top-stat-card .health-fill');
+            const hungerBar = document.querySelector('.top-stat-card .hunger-fill');
+            const affectionBar = document.querySelector('.top-stat-card .affection-fill');
+
+            const healthValue = document.querySelector('.top-stat-card .top-stat-value');
+            const hungerValue = document.querySelectorAll('.top-stat-card .top-stat-value')[1];
+            const affectionValue = document.querySelectorAll('.top-stat-card .top-stat-value')[2];
+
+            if (healthBar) healthBar.style.width = data.cat_health + '%';
+            if (hungerBar) hungerBar.style.width = data.cat_hunger + '%';
+            if (affectionBar) affectionBar.style.width = data.cat_affection + '%';
+
+            if (healthValue) healthValue.textContent = data.cat_health;
+            if (hungerValue) hungerValue.textContent = data.cat_hunger;
+            if (affectionValue) affectionValue.textContent = data.cat_affection;
+        }
+
+        // 更新背包列表
+        function updateBackpack(items) {
+            const row = document.getElementById('backpackItemsRow');
+            let html = '';
+            items.forEach(item => {
+                html += `
+                <div class="backpack-item-slot square-card" onclick="useItem('${item.item_name}')">
+                    <img src="/static/images/Props/${item.icon}" class="backpack-item-img">
+                    <span class="backpack-item-count">${item.quantity}</span>
+                </div>`;
+            });
+            // 补足4个空槽
+            const emptySlots = Math.max(0, 4 - items.length);
+            for (let i = 0; i < emptySlots; i++) {
+                html += `
+                <div class="backpack-item-slot square-card empty-slot">
+                    <span class="backpack-item-emoji"></span>
+                </div>`;
+            }
+            row.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

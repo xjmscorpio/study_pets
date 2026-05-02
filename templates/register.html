@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>注册 - 猫咪伴学</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+    <div class="auth-center-container">
+        <div class="auth-card-new register-card">
+            <form method="POST" class="auth-form-new" id="registerForm">
+                <div class="input-group">
+                    <img src="{{ url_for('static', filename='images/nickname.png') }}" alt="" class="input-icon">
+                    <input type="text" name="nickname" placeholder="请输入昵称" required>
+                </div>
+                <div class="input-group">
+                    <img src="{{ url_for('static', filename='images/username.png') }}" alt="" class="input-icon">
+                    <input type="text" name="username" placeholder="请输入用户名" required>
+                </div>
+                <div class="input-group">
+                    <img src="{{ url_for('static', filename='images/password.png') }}" alt="" class="input-icon">
+                    <input type="password" name="password" id="password" placeholder="请输入密码" required>
+                </div>
+                <div class="input-group">
+                    <img src="{{ url_for('static', filename='images/password.png') }}" alt="" class="input-icon">
+                    <input type="password" name="password_confirm" id="passwordConfirm" placeholder="请再次输入密码" required>
+                </div>
+
+                <div class="input-group">
+                    <img src="{{ url_for('static', filename='images/code.png') }}" alt="" class="input-icon">
+                    <input type="text" name="captcha" placeholder="请输入验证码" required maxlength="4" class="captcha-input">
+                    <div class="captcha-box" onclick="refreshCaptcha()">
+                        <span id="captchaCode">{{ captcha_code }}</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-auth-main">注 册</button>
+            </form>
+            {% if error %}
+            <div class="auth-error-msg">{{ error }}</div>
+            {% endif %}
+            <p class="auth-switch-new">已有账号？<a href="{{ url_for('login') }}">去登录</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            if (document.getElementById('password').value !== document.getElementById('passwordConfirm').value) {
+                e.preventDefault();
+                alert('两次密码不一致！');
+            }
+        });
+        function refreshCaptcha() {
+            fetch('/captcha/refresh')
+                .then(res => res.json())
+                .then(data => { document.getElementById('captchaCode').textContent = data.code; });
+        }
+    </script>
+</body>
+</html>

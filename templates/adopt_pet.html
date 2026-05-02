@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>领养宠物 - 学习宠物</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="register-split">
+        <!-- 上半部分：背景图 -->
+        <div class="register-hero">
+            <img src="{{ url_for('static', filename='images/register_top.png') }}" alt="领养宠物" class="register-hero-img">
+        </div>
+
+        <!-- 下半部分：宠物选择卡片 -->
+        <div class="register-bottom">
+            <div class="auth-card-new">
+                <h2 class="auth-title">🐾 选择你的学习伙伴</h2>
+                <p class="auth-subtitle-new">挑选一只可爱的宠物陪你学习</p>
+
+                {% if error %}
+                <div class="auth-error-msg">{{ error }}</div>
+                {% endif %}
+
+                <form method="POST" class="auth-form-new">
+                    <div class="pet-detail-grid">
+                        {% for key, pet in pets.items() %}
+                        <label class="pet-choice-card">
+                            <input type="radio" name="pet_choice" value="{{ key }}" required>
+                            <div class="pet-choice-inner">
+                                <span class="pet-emoji">{{ pet.emoji }}</span>
+                                <div class="pet-choice-info">
+                                    <strong>{{ pet.name }}</strong>
+                                    <small>{{ pet.species }} · {{ pet.gender }}</small>
+                                    <small>{{ pet.career_path[0] }} → {{ pet.career_path[-1] }}</small>
+                                    <small>"{{ pet.personality }}"</small>
+                                </div>
+                            </div>
+                        </label>
+                        {% endfor %}
+                    </div>
+                    <button type="submit" class="btn-auth-main">🎁 领取TA，开始学习之旅！</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 如果用户没有性别，页面可能无法展示宠物
+        // 这里简单处理，如果pets为空，提示用户
+        {% if not pets %}
+        alert('请先在设置中填写性别，以便我们为您推荐合适的宠物伙伴~');
+        window.location.href = "{{ url_for('settings') }}";
+        {% endif %}
+    </script>
+</body>
+</html>

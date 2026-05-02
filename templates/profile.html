@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>我的 - 学习宠物</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <div class="app-content">
+            <main class="main-content">
+                {% if session.get('flash_msg') %}
+                <div class="auth-error-msg" style="margin-bottom: 14px;">
+                    {{ session.pop('flash_msg').text }}
+                </div>
+                {% endif %}
+                <!-- 1. 设置卡片 -->
+                <a href="{{ url_for('settings') }}" class="profile-link-card" >
+                    <div class="card-base profile-card">
+                        <div class="profile-avatar">
+                            {% if user.avatar and user.avatar != 'default' %}
+                            <img src="{{ url_for('static', filename='avatars/' + user.avatar) }}" alt="头像" class="avatar-img">
+                            {% else %}
+                            <span class="avatar-placeholder">{{ user.nickname[0] if user.nickname else '学' }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="profile-info">
+                            <h2>个人中心</h2>
+                            <p>{{ user.nickname or '未设置昵称' }}</p>
+                        </div>
+                        <img src="{{ url_for('static', filename='images/arrow.png') }}" alt="进入" class="profile-arrow-icon">
+                    </div>
+                </a>
+                <!-- 2. 学习概览卡片（含柱状图） -->
+                <div class="card-base profile-section">
+                    <h3 class="profile-section-title">学习概览</h3>
+
+                    <!-- 柱状图区域 -->
+                    <div class="chart-container">
+                        {% for i in range(7) %}
+                        <div class="chart-bar-wrapper">
+                            <div class="chart-bar" style="height: {{ (daily_counts[i] / max_daily_count * 100) | int }}%;">
+                                <span class="chart-bar-value">{{ daily_counts[i] }}</span>
+                            </div>
+                            <span class="chart-bar-label">{{ day_labels[i] }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- 数据统计行 -->
+                    <div class="stats-row" style="margin-top: 16px;">
+                        <div class="stat-item">
+                            <span class="stat-value">{{ task_count }}</span>
+                            <span class="stat-label">完成任务</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">{{ user.points }}</span>
+                            <span class="stat-label">总积分</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">{{ pet.level if pet else 0 }}</span>
+                            <span class="stat-label">宠物等级</span>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- 3. 退出登录按钮 -->
+                <div class="profile-logout">
+                    <button class="btn-logout" onclick="confirmLogout()">退出登录</button>
+                </div>
+            </main>
+        </div>
+
+        {% set active_page = 'profile' %}
+        {% include '_nav.html' %}
+    </div>
+
+    <script>
+        function confirmLogout() {
+            if (confirm('确定要退出登录吗？')) {
+                window.location.href = "{{ url_for('logout') }}";
+            }
+        }
+    </script>
+</body>
+</html>

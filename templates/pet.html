@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>猫咪伴学 - 宠物</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="pet-page">
+    <div class="app-shell">
+        <div class="app-content">
+            <main class="main-content">
+
+                {% if cat %}
+                <!-- 第一组卡片：日志记录（半透明，滚动） -->
+                <div class="pet-log-card">
+                    <div class="log-header">
+                        <span class="log-title">📋 小屋日记</span>
+                    </div>
+                    <div class="log-scroll-area" id="logScrollArea">
+                        {% for note in notes %}
+                        <div class="log-entry">
+                            <span class="log-time">{{ note.created_at.strftime('%H:%M') }}</span>
+                            <span class="log-text">{{ note.message }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- 第二组卡片：小猫状态展示（全透明） -->
+                <div class="pet-status-window">
+                    <!-- 这里可以动态改变猫咪的图片或动画，目前先展示默认状态 -->
+                    <img src="{{ url_for('static', filename='images/cat.png') }}" alt="{{ cat.name }}" class="pet-status-main-img">
+                    <div class="pet-status-overlay">
+                        <span class="cat-name-inline">{{ cat.name }}</span>
+                        <span class="cat-level-inline">Lv.{{ cat.level }}</span>
+                    </div>
+                </div>
+
+                <!-- 第三组卡片：道具背包（保持不变） -->
+                <div class="pet-backpack-area">
+                    <div class="backpack-header">
+                        <span class="backpack-title">🎒 道具背包</span>
+                    </div>
+                    <div class="backpack-items-row" id="backpackItemsRow">
+                        {% if items %}
+                            {% for item in items %}
+                            <div class="backpack-item-slot" onclick="useItem({{ item.id }}, '{{ item.item_name }}')">
+                                <span class="backpack-item-emoji">{{ item.emoji }}</span>
+                                <span class="backpack-item-count">{{ item.quantity }}</span>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="backpack-empty">背包空空如也～</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-card">
+                    <p>还没有猫咪，请先完成注册</p>
+                </div>
+                {% endif %}
+
+            </main>
+        </div>
+
+        {% set active_page = 'pet' %}
+        {% include '_nav.html' %}
+    </div>
+
+    <script>
+        // 使用道具，显示小猫的话语气泡，3秒后刷新
+        async function useItem(itemId, itemName) {
+            if (!confirm(`确定使用【${itemName}】吗？`)) return;
+
+            const formData = new FormData();
+            formData.append('item_id', itemId);
+
+            try {
+                const res = await fetch('/api/use-item', { method: 'POST', body: formData });
+                const data = await res.json();
+                if (data.success) {
+                    location.reload();   // 直接刷新，无任何提示
+                } else {
+                    alert(data.error || '使用失败');
+                }
+            } catch (err) {
+                alert('网络开小差了～');
+            }
+        }
+
+        // 自动获取小猫的日常活动
+        function fetchDiary() {
+            fetch('/api/generate-diary', { method: 'POST' })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        const logArea = document.getElementById('logScrollArea');
+                        const entry = document.createElement('div');
+                        entry.className = 'log-entry';
+                        const now = new Date();
+                        const timeStr = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+                        entry.innerHTML = `<span class="log-time">${timeStr}</span><span class="log-text">${data.message}</span>`;
+                        logArea.prepend(entry);  // 插入到最上方
+                    }
+                });
+        }
+
+        // 页面加载后，每30秒获取一次
+        fetchDiary();
+        setInterval(fetchDiary, 30000); // 30000毫秒 = 30秒
+    </script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>专注学习 - 猫咪伴学</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="study-full-page">
+    <div class="room-full">
+        <div class="room-bg" style="background: linear-gradient(180deg, #FEF9F3 0%, #F5E9DA 100%);"></div>
+        <a href="{{ url_for('tasks') }}" class="room-close-btn">✕</a>
+
+        <div class="room-content" style="justify-content: center;">
+            <div class="study-info-area" style="margin-top: 0;">
+                <h1 class="study-main-title">专注学习</h1>
+                <p class="study-sub-info">{{ task.subject }} · {{ task.task_name }} ｜ 预计 {{ task.target_minutes }} 分钟</p>
+            </div>
+
+            <div class="study-clock-area" style="margin-top: 20px;">
+                <div class="clock-ring-container">
+                    <svg class="clock-ring" viewBox="0 0 200 200">
+                        <circle cx="100" cy="100" r="90" fill="none" stroke="#43e0a9" stroke-width="12"/>
+                        <circle id="progressRing" cx="100" cy="100" r="90" fill="none" stroke="url(#blueGradient)" stroke-width="12" stroke-linecap="round" stroke-dasharray="565.49" stroke-dashoffset="565.49" transform="rotate(-90 100 100)"/>
+                        <defs>
+                            <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#007AFF"/>
+                                <stop offset="100%" stop-color="#00C6FF"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="clock-center">
+                        <p class="clock-label">学习计时</p>
+                        <p class="clock-time" id="timerDisplay">00:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="study-btn-area">
+                <button class="study-action-btn" id="btnAction" onclick="toggleTimer()">开始学习</button>
+            </div>
+
+            <div class="study-motto-area">
+                <p class="study-motto-text">专注学习，时间会给你最好的回报</p>
+            </div>
+        </div>
+    </div>
+
+    {% include '_congrats_modal.html' %}
+
+    <script>
+        const taskId = {{ task.id if task else 0 }};
+        if (taskId === 0) {
+            window.location.href = "{{ url_for('tasks') }}";
+        }
+
+        let timer = null;
+        const targetSeconds = {{ task.target_minutes if task else 20 }} * 60;
+        let remainingSeconds = targetSeconds;   // 倒计时剩余时间
+        let isRunning = false;
+        let failedFlag = false;                 // 是否因时间到而失败
+        const circumference = 2 * Math.PI * 90;
+
+        // 初始化显示为预计时间
+        updateDisplay();
+        document.getElementById('progressRing').style.strokeDashoffset = circumference;
+
+        function updateDisplay() {
+            const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+            const secs = String(remainingSeconds % 60).padStart(2, '0');
+            document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+
+            // 进度条：剩余时间越少，进度越满（倒置）
+            const progress = (targetSeconds - remainingSeconds) / targetSeconds;
+            document.getElementById('progressRing').style.strokeDashoffset = circumference * (1 - progress);
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('btnAction');
+            if (!isRunning) {
+                isRunning = true;
+                failedFlag = false;
+                btn.textContent = '停止计时';
+                btn.classList.add('is-running');
+                timer = setInterval(() => {
+                    remainingSeconds--;
+                    updateDisplay();
+                    if (remainingSeconds <= 0) {
+                        clearInterval(timer);
+                        isRunning = false;
+                        failedFlag = true;     // 时间到，失败
+                        stopTimer(true);
+                    }
+                }, 1000);
+            } else {
+                clearInterval(timer);
+                isRunning = false;
+                failedFlag = false;            // 手动停止，非失败
+                stopTimer(false);
+            }
+        }
+
+        function stopTimer(failed) {
+            const btn = document.getElementById('btnAction');
+            btn.textContent = '开始学习';
+            btn.classList.remove('is-running');
+
+            // 计算已用时间
+            const elapsedSeconds = targetSeconds - remainingSeconds;
+
+            // 调用后端API，传递失败标记
+            fetch('/api/complete-study', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ task_id: taskId, duration: elapsedSeconds, failed: failed })
+            })
+            .then(r => r.json())
+            .then(d => {
+                const modal = document.getElementById('congratsModal');
+                const img = document.getElementById('congratsImage');
+                const rewardEl = document.getElementById('rewardExp');
+                const moodEl = document.getElementById('rewardMood');
+                const closeBtn = document.getElementById('congratsCloseBtn');
+
+                if (d.success) {
+                    // 成功弹窗
+                    img.src = "{{ url_for('static', filename='images/Congratulations.png') }}";
+                    rewardEl.textContent = d.loot_name || '神秘礼物';
+                    if (d.is_rare) {
+                        rewardEl.style.color = '#B8860B';
+                        rewardEl.style.fontWeight = '800';
+                        rewardEl.textContent = '⭐ 稀有道具：' + d.loot_name;
+                    } else {
+                        rewardEl.style.color = '';
+                        rewardEl.style.fontWeight = '';
+                    }
+                    moodEl.textContent = '+' + d.mood_earned;
+                    closeBtn.textContent = '领取奖励';
+                    closeBtn.onclick = function() {
+                        modal.style.display = 'none';
+                        window.location.href = "{{ url_for('tasks') }}";
+                    };
+                } else {
+                    // 失败弹窗
+                    img.src = "{{ url_for('static', filename='images/fail.png') }}";
+                    rewardEl.textContent = '无';
+                    rewardEl.style.color = '';
+                    rewardEl.style.fontWeight = '';
+                    moodEl.textContent = '-1';
+                    closeBtn.textContent = '返回任务';
+                    closeBtn.onclick = function() {
+                        modal.style.display = 'none';
+                        window.location.href = "{{ url_for('tasks') }}";
+                    };
+                }
+                modal.style.display = 'flex';
+            })
+            .catch(err => {
+                console.error(err);
+                alert('网络开小差了～');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>成就 - 猫咪伴学</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <div class="app-content">
+            <main class="main-content">
+
+                <!-- 卡片1：学习数据纵览 -->
+                <div class="card-base achievement-card first-card">
+                    <h3 class="achievement-card-title">学习数据纵览</h3>
+                    <div class="achievement-overview-row">
+                        <div class="overview-item">
+                            <img src="{{ url_for('static', filename='images/icon/achievement/time.png') }}" alt="时长" class="overview-icon">
+                            <span class="overview-label">学习时长</span>
+                            <span class="overview-value">{{ total_hours }}<small>h</small></span>
+                        </div>
+                        <div class="overview-item">
+                            <img src="{{ url_for('static', filename='images/icon/achievement/tasks.png') }}" alt="任务" class="overview-icon">
+                            <span class="overview-label">完成任务</span>
+                            <span class="overview-value">{{ total_tasks }}<small>次</small></span>
+                        </div>
+                        <div class="overview-item">
+                            <img src="{{ url_for('static', filename='images/icon/achievement/streak.png') }}" alt="打卡" class="overview-icon">
+                            <span class="overview-label">连续打卡</span>
+                            <span class="overview-value">{{ streak_days }}<small>天</small></span>
+                        </div>
+                        <div class="overview-item">
+                            <img src="{{ url_for('static', filename='images/icon/achievement/items.png') }}" alt="道具" class="overview-icon">
+                            <span class="overview-label">获得道具</span>
+                            <span class="overview-value">{{ total_items }}<small>个</small></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 卡片2：科目统计数据 -->
+                <div class="card-base achievement-card">
+                    <div class="subject-header-row">
+                        <h3 class="achievement-card-title" style="margin-bottom: 0;">科目统计数据</h3>
+                        <div class="view-all-btn" onclick="openAllSubjectsModal()">查看全部</div>
+                    </div>
+                    {% if subject_stats %}
+                    <div class="subject-overview-container" style="margin-top: 12px;">
+                        <div class="subject-blocks-row">
+                            {% for subj in subject_stats[:3] %}
+                            <div class="subject-block-item">
+                                <img src="{{ url_for('static', filename='images/subject/' + subj.icon) }}" alt="{{ subj.name }}" class="subject-block-icon">
+                                <span class="subject-block-name">{{ subj.name }}</span>
+                                <span class="subject-block-hours">{{ subj.hours }}<small>h</small></span>
+                                <span class="subject-block-rate">{{ subj.completion_rate }}%</span>
+                                <span class="completion-label">完成率</span>
+                                <div class="completion-bar-bg">
+                                    <div class="completion-bar-fill {% if subj.completion_rate >= 90 %}bar-green{% elif subj.completion_rate >= 80 %}bar-orange{% else %}bar-yellow{% endif %}" style="width: {{ subj.completion_rate }}%;"></div>
+                                </div>
+
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% else %}
+                    <p class="card-placeholder">还没有学习记录，去完成一些任务吧～</p>
+                    {% endif %}
+                </div>
+
+                <!-- 卡片3：近期学习趋势 -->
+                <div class="card-base achievement-card">
+                    <h3 class="achievement-card-title">近期学习趋势(7天)</h3>
+                    <p class="card-placeholder">最近七天的学习记录将在这里展示</p>
+                </div>
+
+                <!-- 卡片4：任务完成详情 -->
+                <div class="card-base achievement-card">
+                    <h3 class="achievement-card-title">📋 任务完成详情</h3>
+                    <p class="card-placeholder">每个任务的完成情况将在这里展示</p>
+                </div>
+
+                <!-- 卡片5：成就里程碑 -->
+                <div class="card-base achievement-card">
+                    <h3 class="achievement-card-title">🎖️ 成就里程碑</h3>
+                    <div class="milestone-row">
+                        <div class="milestone-item locked">
+                            <span class="milestone-icon">📖</span>
+                            <span class="milestone-label">初级学者</span>
+                            <span class="milestone-desc">学习10小时</span>
+                        </div>
+                        <div class="milestone-item locked">
+                            <span class="milestone-icon">🎯</span>
+                            <span class="milestone-label">百题斩</span>
+                            <span class="milestone-desc">完成100个任务</span>
+                        </div>
+                        <div class="milestone-item locked">
+                            <span class="milestone-icon">🔥</span>
+                            <span class="milestone-label">坚持之星</span>
+                            <span class="milestone-desc">连续打卡7天</span>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        {% set active_page = 'achievements' %}
+        {% include '_nav.html' %}
+    </div>
+
+    <!-- 全部科目统计弹窗 -->
+    <div class="modal-overlay" id="allSubjectsModal" style="display:none;">
+        <div class="modal-card subject-task-modal" style="max-width:90vw; padding: 20px;">
+<!--            <h3 style="text-align:center; margin-bottom:16px;">📚 全部科目统计</h3>-->
+            <div class="modal-subject-list">
+                {% for subj in subject_stats %}
+                <div class="modal-subject-item" style="--progress: {{ subj.completion_rate }}%;">
+                    <img src="{{ url_for('static', filename='images/subject/' + subj.icon) }}" alt="{{ subj.name }}" class="modal-subject-icon">
+                    <span class="modal-subject-name">{{ subj.name }}</span>
+                    <span class="modal-subject-rate">{{ subj.completion_rate }}%</span>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="task-modal-close" style="margin-top:16px;">
+                <img src="{{ url_for('static', filename='images/icon/close.png') }}" alt="关闭" class="close-icon" onclick="closeAllSubjectsModal()">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openAllSubjectsModal() {
+            document.getElementById('allSubjectsModal').style.display = 'flex';
+        }
+        function closeAllSubjectsModal() {
+            document.getElementById('allSubjectsModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

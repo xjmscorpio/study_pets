@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>填写资料 - 学习宠物</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="register-split">
+        <div class="register-hero">
+            <img src="{{ url_for('static', filename='images/register_top.png') }}" alt="注册" class="register-hero-img">
+        </div>
+
+        <div class="register-bottom">
+            <div class="auth-card-new">
+                <h2 class="auth-title">📝 个人资料</h2>
+                <p class="auth-subtitle-new">第2步：让我们更了解你</p>
+
+                <div class="step-indicator">
+                    <span class="step done">✓</span>
+                    <span class="step-line done"></span>
+                    <span class="step active">2</span>
+                    <span class="step-line"></span>
+                    <span class="step">3</span>
+                </div>
+
+                {% if error %}
+                <div class="auth-error-msg">{{ error }}</div>
+                {% endif %}
+
+                <form method="POST" class="auth-form-new">
+                    <div class="form-group">
+                        <label>昵称</label>
+                        <input type="text" name="nickname" placeholder="给自己起个好听的名字" required>
+                    </div>
+                    <div class="form-group">
+                        <label>性别</label>
+                        <select name="gender" required>
+                            <option value="">请选择</option>
+                            <option value="男">男 👦</option>
+                            <option value="女">女 👧</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>出生年月</label>
+                        <div class="date-scroll-row">
+                            <select name="birth_year" required>
+                                <option value="">年</option>
+                                {% for y in range(2026, 2009, -1) %}
+                                <option value="{{ y }}" {% if y == current_year %}selected{% endif %}>{{ y }}年</option>
+                                {% endfor %}
+                            </select>
+                            <select name="birth_month" required>
+                                <option value="">月</option>
+                                {% for m in range(1, 13) %}
+                                <option value="{{ m }}">{{ m }}月</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-auth-main">下一步：选择学习伙伴 →</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>任务 - 猫咪伴学</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <div class="app-content">
+            <main class="main-content">
+                <!-- 我的科目卡片（一行一个） -->
+                <div class="card-base subject-section task-subject-section">
+                    <div class="section-header">
+                        <span class="section-title">我的科目</span>
+                    </div>
+                    <div class="subject-list-vertical">
+                        {% for subj in all_subjects %}
+                        <div class="swipe-container">
+                            <div class="swipe-actions">
+                                <button class="swipe-edit-btn" onclick="event.stopPropagation(); editSubject('{{ subj }}')">修改</button>
+                                <button class="swipe-delete-btn" onclick="event.stopPropagation(); deleteSubject('{{ subj }}')">删除</button>
+                            </div>
+                            <div class="swipe-content card-base subject-mini-card" onclick="openSubjectTasks('{{ subj }}')">
+                                <div class="subject-mini-icon">
+                                    <img src="{{ url_for('static', filename='images/subject/' + icon_filename.get(subj, subj) + '.png') }}"
+                                         alt="{{ subj }}"
+                                         class="subj-icon-img"
+                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <span class="subject-dot"
+                                          style="display:none; background: {{ subject_colors.get(subj, '#7C8A9A') }}; width:24px; height:24px; border-radius:50%;">
+                                    </span>
+                                </div>
+                                <div class="subject-mini-text">
+                                    <span class="subject-mini-name">{{ subj }}</span>
+                                    <span class="subject-mini-count">{{ subject_task_counts.get(subj, 0) }}个任务</span>
+                                </div>
+                                <span class="subject-mini-arrow">›</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- 添加新任务卡片 -->
+                <div class="card-base add-task-card" onclick="showAddTaskModal('')">
+                    <span class="add-task-icon">+</span>
+                    <span class="add-task-text">添加新任务</span>
+                </div>
+            </main>
+        </div>
+
+        {% set active_page = 'tasks' %}
+        {% include '_nav.html' %}
+    </div>
+
+    <!-- 科目任务列表弹窗 -->
+    <div class="modal-overlay" id="subjectTaskModal" style="display:none;">
+        <div class="modal-card subject-task-modal">
+            <h3 id="subjectTaskTitle"></h3>
+            <div id="subjectTaskList" class="subject-task-list"></div>
+            <div class="task-modal-close">
+                <img src="{{ url_for('static', filename='images/icon/close.png') }}" alt="关闭" class="close-icon" onclick="closeSubjectTaskModal()">
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加任务弹窗（增强版） -->
+    {% include '_add_task_modal_enhanced.html' %}
+
+    <!-- 修改任务/科目弹窗 -->
+    <div class="modal-overlay" id="editModal" style="display:none;">
+        <div class="modal-card add-task-modal">
+            <h3 id="editModalTitle">编辑</h3>
+            <form id="editForm">
+                <input type="hidden" id="editType">
+                <input type="hidden" id="editId">
+                <input type="hidden" id="editOriginalSubject">
+                <div class="form-group" id="editNameGroup">
+                    <label id="editNameLabel">名称</label>
+                    <input type="text" id="editName" required>
+                </div>
+                <div class="form-group" id="editMinutesGroup" style="display:none;">
+                    <label>预计时长（分钟）</label>
+                    <input type="number" id="editMinutes" min="1">
+                </div>
+                <div class="modal-btn-group">
+                    <button type="button" class="modal-btn modal-btn-cancel" onclick="closeEditModal()">取消</button>
+                    <button type="submit" class="modal-btn modal-btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const allTasks = {{ all_tasks_json|safe }};
+        const subjectColors = {{ subject_colors|tojson }};
+        const subjectTaskCounts = {{ subject_task_counts|tojson }};
+        const iconMap = {{ icon_filename|tojson|safe }};
+
+        // 打开科目对应的任务列表
+        function openSubjectTasks(subject) {
+            const tasks = allTasks.filter(t => t.subject === subject);
+            document.getElementById('subjectTaskTitle').textContent = subject + ' 的任务';
+            let html = '';
+            tasks.forEach(t => {
+                const fileName = iconMap[t.subject] || t.subject;
+                const iconSrc = `/static/images/subject/${fileName}.png`;
+                html += `
+                <div class="swipe-container" style="margin-bottom:12px;">
+                    <div class="swipe-actions">
+                        <button class="swipe-edit-btn" onclick="event.stopPropagation(); editTask(${t.id}, '${t.task_name.replace(/'/g, "\\'")}', ${t.target_minutes})">修改</button>
+                        <button class="swipe-delete-btn" onclick="event.stopPropagation(); deleteTask(${t.id})">删除</button>
+                    </div>
+                    <div class="swipe-content card-base task-card-item">
+                        <div class="task-card-row-1">
+                            <span class="task-subject-tag" style="background: ${subjectColors[subject] || '#7C8A9A'}15; color: ${subjectColors[subject] || '#7C8A9A'};">
+                                <img src="${iconSrc}" alt="${t.subject}"
+                                     style="width:16px;height:16px;vertical-align:middle;margin-right:4px;border-radius:2px;"
+                                     onerror="this.style.display='none'">
+                                ${t.subject}
+                            </span>
+                            <span class="task-status-tag ${t.completed ? 'completed' : 'pending'}">
+                                ${t.completed ? '已完成' : '未开始'}
+                            </span>
+                        </div>
+                        <div class="task-card-row-2">
+                            <div class="task-card-left">
+                                <span class="task-card-name">${t.task_name}</span>
+                                <span class="task-card-time">预计 <span class="time-highlight">${t.target_minutes}</span> 分钟</span>
+                            </div>
+                            <a href="/study?task_id=${t.id}" class="task-card-right" onclick="event.stopPropagation();">
+                                <div class="task-image-wrapper">
+                                    <img src="/static/images/play.png" alt="开始" class="task-card-image">
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            document.getElementById('subjectTaskList').innerHTML = html || '<p style="text-align:center;color:#8E8E93;">暂无任务</p>';
+            document.getElementById('subjectTaskModal').style.display = 'flex';
+            setTimeout(initSwipe, 100);
+        }
+
+        function closeSubjectTaskModal() {
+            document.getElementById('subjectTaskModal').style.display = 'none';
+        }
+
+        function showAddTaskModal(presetSubject) {
+            document.getElementById('modalTitle').textContent = '添加学习任务';
+            document.getElementById('editTaskId').value = '';
+            document.getElementById('editTaskName').value = '';
+            document.getElementById('editTargetMinutes').value = '20';
+            const select = document.getElementById('editSubject');
+            select.value = presetSubject || '';
+            if (presetSubject && ![...select.options].some(o => o.value === presetSubject)) {
+                select.value = '__custom__';
+                document.getElementById('customSubjectGroup').style.display = 'block';
+                document.getElementById('customSubjectInput').value = presetSubject;
+            } else {
+                document.getElementById('customSubjectGroup').style.display = 'none';
+            }
+            document.getElementById('taskModal').style.display = 'flex';
+        }
+
+        function closeTaskModal() {
+            document.getElementById('taskModal').style.display = 'none';
+        }
+
+        document.getElementById('editSubject').addEventListener('change', function() {
+            const customGroup = document.getElementById('customSubjectGroup');
+            if (this.value === '__custom__') {
+                customGroup.style.display = 'block';
+                document.getElementById('customSubjectInput').focus();
+            } else {
+                customGroup.style.display = 'none';
+            }
+        });
+
+        document.getElementById('taskForm').addEventListener('submit', function(e) {
+            const select = document.getElementById('editSubject');
+            if (select.value === '__custom__') {
+                const customInput = document.getElementById('customSubjectInput');
+                if (!customInput.value.trim()) {
+                    e.preventDefault();
+                    alert('请输入新科目名称');
+                    return;
+                }
+                document.getElementById('editSubjectHidden').value = customInput.value.trim();
+            } else {
+                document.getElementById('editSubjectHidden').value = select.value;
+            }
+        });
+
+        // ========== 左滑删除/修改逻辑 ==========
+        let touchStartX = 0, touchStartY = 0, currentSwipe = null;
+        const swipeThreshold = 80;
+
+        function initSwipe() {
+            document.querySelectorAll('.swipe-content').forEach(item => {
+                item.removeEventListener('touchstart', handleTouchStart);
+                item.removeEventListener('touchmove', handleTouchMove);
+                item.removeEventListener('touchend', handleTouchEnd);
+                item.addEventListener('touchstart', handleTouchStart, { passive: true });
+                item.addEventListener('touchmove', handleTouchMove, { passive: false });
+                item.addEventListener('touchend', handleTouchEnd);
+            });
+        }
+
+        function handleTouchStart(e) {
+            if (currentSwipe && currentSwipe !== this) {
+                currentSwipe.style.transform = 'translateX(0)';
+                currentSwipe = null;
+            }
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        }
+
+        function handleTouchMove(e) {
+            const deltaX = e.touches[0].clientX - touchStartX;
+            const deltaY = e.touches[0].clientY - touchStartY;
+            if (Math.abs(deltaX) > Math.abs(deltaY)) {
+                e.preventDefault();
+                const transform = Math.min(0, Math.max(-swipeThreshold - 20, deltaX));
+                this.style.transform = `translateX(${transform}px)`;
+            }
+        }
+
+        function handleTouchEnd(e) {
+            const deltaX = e.changedTouches[0].clientX - touchStartX;
+            if (deltaX < -50) {
+                this.style.transform = `translateX(-${swipeThreshold}px)`;
+                currentSwipe = this;
+            } else {
+                this.style.transform = 'translateX(0)';
+                currentSwipe = null;
+            }
+        }
+
+        function editSubject(subject) {
+            document.getElementById('editModalTitle').textContent = '修改科目名称';
+            document.getElementById('editType').value = 'subject';
+            document.getElementById('editId').value = '';
+            document.getElementById('editOriginalSubject').value = subject;
+            document.getElementById('editName').value = subject;
+            document.getElementById('editNameLabel').textContent = '科目名称';
+            document.getElementById('editMinutesGroup').style.display = 'none';
+            document.getElementById('editModal').style.display = 'flex';
+        }
+
+        function deleteSubject(subject) {
+            if (confirm(`确定要删除【${subject}】科目吗？`)) {
+                fetch(`/api/subject/${encodeURIComponent(subject)}/delete`, { method: 'POST' })
+                .then(r => r.json())
+                .then(d => {
+                    if (d.success) {
+                        location.reload();
+                    } else {
+                        alert(d.error || '删除失败');
+                    }
+                })
+                .catch(err => console.error(err));
+            }
+        }
+
+        function editTask(id, name, minutes) {
+            document.getElementById('editModalTitle').textContent = '修改任务';
+            document.getElementById('editType').value = 'task';
+            document.getElementById('editId').value = id;
+            document.getElementById('editOriginalSubject').value = '';
+            document.getElementById('editName').value = name;
+            document.getElementById('editNameLabel').textContent = '任务名称';
+            document.getElementById('editMinutes').value = minutes;
+            document.getElementById('editMinutesGroup').style.display = 'block';
+            document.getElementById('editModal').style.display = 'flex';
+        }
+
+        function deleteTask(taskId) {
+            if (confirm('确定要删除该任务吗？')) {
+                fetch(`/api/task/${taskId}/delete`, { method: 'POST' })
+                .then(r => r.json())
+                .then(d => {
+                    if (d.success) {
+                        location.reload();
+                    } else {
+                        alert(d.error || '删除失败');
+                    }
+                })
+                .catch(err => console.error(err));
+            }
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+
+        document.getElementById('editForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const type = document.getElementById('editType').value;
+            const id = document.getElementById('editId').value;
+            const name = document.getElementById('editName').value.trim();
+
+            if (type === 'subject') {
+                const originalSubject = document.getElementById('editOriginalSubject').value;
+                const formData = new FormData();
+                formData.append('new_name', name);
+                fetch(`/api/subject/${encodeURIComponent(originalSubject)}/rename`, {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(r => r.json())
+                .then(d => {
+                    if (d.success) {
+                        location.reload();
+                    } else {
+                        alert(d.error || '修改失败');
+                    }
+                })
+                .catch(err => console.error(err));
+            } else if (type === 'task') {
+                const minutes = document.getElementById('editMinutes').value;
+                const formData = new FormData();
+                formData.append('task_name', name);
+                formData.append('target_minutes', minutes);
+                fetch(`/api/task/${id}/update`, {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(r => r.json())
+                .then(d => {
+                    if (d.success) {
+                        location.reload();
+                    } else {
+                        alert(d.error || '修改失败');
+                    }
+                })
+                .catch(err => console.error(err));
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', initSwipe);
+    </script>
+</body>
+</html>

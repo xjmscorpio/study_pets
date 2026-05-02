@@ -1,0 +1,2771 @@
+/* ============================================================
+   猫咪伴学 - 全局样式表 (v5.0 最终整理版)
+   ============================================================ */
+
+/* ========== 1. CSS 变量与全局重置 ========== */
+:root {
+    --app-width: 390px;
+    --app-radius: 0px;
+    --app-shadow: none;
+    --card-opacity: 0.8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /*background: linear-gradient(180deg, #FEF9F3 0%, #F5E9DA 100%);*/
+    /*background-size: cover;*/
+    background: url('/static/images/bg/bg.png') no-repeat bottom center;
+    background-size: 100% 100%;
+
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   全局基础卡片 - 所有通用卡片共用此基类
+   ============================================================ */
+.card-base {
+    background: rgba(255, 255, 255, var(--card-opacity)) !important;
+    border-radius: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* ========== 2. 应用外壳与内容区 ========== */
+.app-shell {
+    width: 100%;
+    max-width: var(--app-width);
+    min-height: 100vh;
+    background: transparent;
+    border-radius: var(--app-radius);
+    box-shadow: var(--app-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.app-content {
+    min-height: 100vh;
+    padding-bottom: 0;
+    background: transparent;
+}
+
+.app-content::-webkit-scrollbar {
+    display: none;
+}
+
+/* ========== 3. 底部导航栏 ========== */
+.bottom-nav-card {
+    background: white;
+    border-radius: 24px;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 16px;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+    margin: 21px 20px 8px;
+}
+
+.bottom-nav-card .nav-item {
+    text-decoration: none;
+    color: #8E8E93;
+    font-size: 10px;
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.bottom-nav-card .nav-item.active {
+    color: #FF8C00;
+    font-weight: 800;
+}
+
+.bottom-nav-card .nav-item.active .nav-icon-img {
+    filter: brightness(0) saturate(100%) invert(50%) sepia(100%) saturate(500%) hue-rotate(350deg);
+}
+
+.nav-icon {
+    font-size: 22px;
+}
+
+.nav-icon-img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+.nav-label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ========== 4. 顶部区域 ========== */
+.top-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 10px 25px;
+}
+
+.top-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.top-area .top-user-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.top-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FFB347, #FF8C00);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.top-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.top-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: #1C1C1E;
+}
+
+.top-encourage {
+    font-size: 12px;
+    color: #8E8E93;
+    margin-top: 2px;
+}
+
+/* 积分小卡片 */
+.points-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 20px;
+}
+
+.points-card .prize-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.points-card .points-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #FF8C00;
+}
+
+/* ========== 5. 首页组件 ========== */
+.main-content {
+    padding: 0 20px;
+}
+
+/* 猫咪卡片 */
+.pet-card-new {
+    position: relative;
+    overflow: visible;
+    padding: 20px 16px;
+    display: flex;
+    align-items: center;
+    min-height: 140px;
+}
+
+.pet-new-left {
+    flex: 1;
+    z-index: 1;
+}
+
+.pet-new-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1C1C1E;
+    margin-bottom: 4px;
+}
+
+.pet-new-motto {
+    margin-top: 8px;
+}
+
+.pet-new-right {
+    position: relative;
+    width: 100px;
+    flex-shrink: 0;
+    align-self: stretch;
+}
+
+.pet-float-img {
+    position: absolute;
+    right: -12px;
+    top: -50px;
+    width: 225px;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+    pointer-events: none;
+}
+
+.pet-hearts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: #6E6E73;
+    font-weight: 500;
+    line-height: 1.6;
+    margin: 6px 0 8px 0;
+}
+
+.heart-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* 数据概览 */
+.stats-card {
+    padding: 16px 10px;
+    margin: 14px 0;
+}
+
+.stats-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 0;
+}
+
+.new-stats-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 0;
+}
+
+.stat-item {
+    flex: 1;
+    background: transparent;
+    border-radius: 16px;
+    padding: 14px 10px;
+    text-align: center;
+}
+
+.stat-item-horizontal {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: center;
+}
+
+.stat-icon-left {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.stat-text-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+}
+
+.stat-category {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1C1C1E;
+    margin-bottom: 2px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    color: #FF8C00;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #8E8E93;
+    margin-top: 2px;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 36px;
+    background: #E5E5EA;
+    flex-shrink: 0;
+    margin: 0 4px;
+}
+
+.empty-today-card {
+    padding: 20px 16px;
+    margin: 14px 0;
+    text-align: center;
+    color: #8E8E93;
+    font-size: 14px;
+}
+
+/* 推荐任务列表容器 */
+.subject-section {
+    padding: 18px 16px;
+    margin-top: 14px;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 650;
+    color: #1C1C1E;
+    margin: 16px 0 10px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 12px 0;
+}
+
+.edit-link {
+    font-size: 13px;
+    color: #FF8C00;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.recommend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.recommend-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fbfcfa;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+.recommend-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.recommend-icon-wrapper {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.recommend-icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.recommend-icon-emoji {
+    font-size: 28px;
+}
+
+.recommend-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.recommend-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1C1C1E;
+}
+
+.recommend-time {
+    font-size: 12px;
+    color: #8E8E93;
+}
+
+.btn-recommend-start {
+    background: linear-gradient(135deg, #FF9F0A, #FF8C00);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* ========== 6. 学习计时页 ========== */
+.study-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: #FF8C00;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.study-points {
+    color: #FF8C00;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.study-task-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 18px;
+    padding: 14px 16px;
+    margin: 0 20px 16px;
+}
+
+.study-task-icon {
+    font-size: 34px;
+}
+
+.study-task-info h2 {
+    font-size: 16px;
+    color: #1C1C1E;
+}
+
+.study-task-info p {
+    font-size: 12px;
+    color: #8E8E93;
+    margin-top: 2px;
+}
+
+.study-pet-area {
+    text-align: center;
+    margin: 10px 0 16px;
+}
+
+.study-pet-emoji {
+    font-size: 70px;
+}
+
+.study-scene {
+    font-size: 52px;
+    display: inline-block;
+    border-radius: 24px;
+    padding: 16px;
+    margin: 8px 0;
+}
+
+.study-pet-msg {
+    font-size: 13px;
+    color: #8E8E93;
+}
+
+.timer-section {
+    border-radius: 22px;
+    padding: 22px;
+    margin: 0 20px;
+    text-align: center;
+}
+
+.timer-display {
+    font-size: 48px;
+    font-weight: 700;
+    color: #1C1C1E;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 10px;
+}
+
+.timer-progress {
+    height: 6px;
+    background: #F0F0F0;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+.timer-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FFB347, #FF8C00);
+    border-radius: 3px;
+}
+
+.btn-timer {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0 4px;
+}
+
+/* 学习页重构 */
+.study-main {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.study-focus-msg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+    margin-bottom: 24px;
+}
+
+.focus-icon {
+    font-size: 22px;
+}
+
+.focus-text {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1C1C1E;
+    letter-spacing: 2px;
+}
+
+.study-info-area {
+    text-align: center;
+    margin-top: 32px;
+    margin-bottom: 28px;
+}
+
+.study-main-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: #1C1C1E;
+    margin-bottom: 6px;
+}
+
+.study-sub-info {
+    font-size: 14px;
+    color: #8E8E93;
+    margin: 0;
+}
+
+.study-clock-area {
+    margin-bottom: 32px;
+}
+
+.clock-ring-container {
+    position: relative;
+    width: 310px;
+    height: 310px;
+    background: transparent;
+    border: 32px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    margin: 0 auto;
+}
+
+.clock-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 310px;
+    height: 310px;
+}
+
+.clock-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 3;
+}
+
+.clock-label {
+    font-size: 18px;
+    color: #8E8E93;
+    margin: 0 0 5px;
+}
+
+.clock-time {
+    font-size: 44px;
+    font-weight: 700;
+    color: #1C1C1E;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+    margin: 0;
+    line-height: 1;
+}
+
+.study-btn-area {
+    margin-bottom: 24px;
+}
+
+.study-action-btn {
+    width: 200px;
+    height: 48px;
+    background: #007AFF;
+    color: white;
+    border: none;
+    border-radius: 24px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, width 0.2s;
+    display: block;
+    margin: 0 auto;
+}
+
+.study-action-btn:active {
+    background: #005BBF;
+}
+
+.study-action-btn.is-running {
+    background: #FF3B30;
+    width: 220px;
+}
+
+.study-action-btn.is-running:active {
+    background: #D63029;
+}
+
+.study-motto-area {
+    margin-top: 8px;
+    margin-bottom: 32px;
+}
+
+.study-motto-text {
+    font-size: 12px;
+    color: #AEAEB2;
+    text-align: center;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+/* ========== 7. 弹窗与模态框 ========== */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+}
+
+.modal-card {
+    background: white;
+    border-radius: 24px;
+    padding: 28px 24px;
+    width: 90%;
+    max-width: 320px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.result-emoji { font-size: 56px; margin-bottom: 8px; }
+.result-details { display: flex; justify-content: center; gap: 14px; margin: 14px 0; font-size: 12px; color: #8E8E93; }
+.result-actions { display: flex; justify-content: center; margin-top: 14px; }
+.congrats-card { text-align: center; padding: 20px; }
+.congrats-img { max-width: 100%; max-height: 60vh; object-fit: contain; border-radius: 16px; margin-bottom: 16px; }
+
+/* ========== 8. 我的页面与设置 ========== */
+.profile-link-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    margin-top: 16px;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    margin: 12px 0;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.profile-card:active {
+    background: #F5F5F5;
+}
+
+.profile-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFB347, #FF8C00);
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.profile-avatar:hover::after {
+    content: '更换';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    font-size: 10px;
+    text-align: center;
+    padding: 4px 0;
+    border-radius: 0 0 50% 50%;
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.avatar-placeholder {
+    font-size: 20px;
+    font-weight: 600;
+    color: white;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-info h2 {
+    font-size: 17px;
+    color: #1C1C1E;
+}
+
+.profile-info p {
+    font-size: 12px;
+    color: #8E8E93;
+    margin-top: 2px;
+}
+
+.profile-arrow-icon {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    flex-shrink: 0;
+    margin-right: 12px;
+}
+
+.profile-section {
+    padding: 18px;
+    margin: 14px 0;
+}
+
+.profile-section .form-group input,
+.profile-section .form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #E5E5EA;
+    border-radius: 14px;
+    font-size: 15px;
+    outline: none;
+    background: #F8F8F8;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.profile-section .form-group input:focus,
+.profile-section .form-group select:focus {
+    border-color: #FF9F0A;
+    background: white;
+}
+
+.profile-section .form-group select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238E8E93' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 12px 8px;
+    padding-right: 36px;
+    cursor: pointer;
+}
+
+.btn-logout {
+    width: 100%;
+    padding: 14px;
+    background: #FFF0F0;
+    color: #E74C3C;
+    border: 1px solid #FFD5D5;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-logout:active {
+    background: #FFE0E0;
+}
+
+/* ========== 9. 任务页 ========== */
+.task-card-item {
+    background: #ffffff !important;
+    border-radius: 20px;
+    padding: 10px 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+}
+
+.task-card-row-1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.task-subject-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.task-status-tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.task-status-tag.completed {
+    background: #E8F5E9;
+    color: #34C759;
+}
+
+.task-status-tag.pending {
+    background: #FFF3E0;
+    color: #FF8C00;
+}
+
+.task-card-row-2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-card-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.task-card-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1C1C1E;
+}
+
+.task-card-time {
+    font-size: 13px;
+    color: #8E8E93;
+}
+
+.time-highlight {
+    color: #0ABDE3;
+    font-weight: 600;
+}
+
+.task-card-right {
+    flex-shrink: 0;
+    margin-left: 12px;
+    text-decoration: none;
+    display: flex;
+}
+
+.task-image-wrapper {
+    width: 50px;
+    height: 50px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.task-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.add-task-card {
+    background: white;
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 12px;
+}
+
+.add-task-icon {
+    font-size: 24px;
+    color: #FF8C00;
+    font-weight: 300;
+}
+
+.add-task-text {
+    font-size: 15px;
+    color: #FF8C00;
+    font-weight: 500;
+}
+
+.subject-list-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.subject-mini-card {
+    background: #fffdfd !important;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.subject-mini-card:active { transform: scale(0.97); }
+
+.subject-mini-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.subj-icon-img { width: 36px; height: 36px; object-fit: contain; }
+.subject-dot { width: 24px; height: 24px; border-radius: 50%; }
+
+.subject-mini-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.subject-mini-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1C1C1E;
+}
+
+.subject-mini-count {
+    font-size: 12px;
+    color: #8E8E93;
+}
+
+/* 左滑操作 */
+.swipe-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.swipe-actions {
+    width: 80px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 0;
+}
+
+.swipe-edit-btn {
+    width: 50%;
+    height: 70%;
+    background: #34C759;
+    color: white;
+    border: none;
+    border-radius: 20px 0 0 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.swipe-delete-btn {
+    width: 50%;
+    height: 70%;
+    background: #FF3B30;
+    color: white;
+    border: none;
+    border-radius: 0 20px 20px 0;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.swipe-content {
+    position: relative;
+    z-index: 1;
+    transition: transform 0.55s ease;
+    touch-action: pan-y;
+}
+
+/* ========== 10. 登录/注册页（最终版） ========== */
+
+/* 覆盖全局背景，仅用于登录/注册 */
+body.auth-page {
+    background: linear-gradient(180deg, #FEF9F3 0%, #F5E9DA 100%);
+    background-size: cover;
+}
+
+/* 页面容器：卡片完美居中 */
+.auth-center-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;      /* 👈 关键：改成纵向排列 */
+    align-items: center;
+    justify-content: center;
+    padding: 20px 24px;          /* 小屏幕不贴边 */
+}
+
+/* 卡片本身：纯白色，不透明，无毛玻璃 */
+.auth-card-new {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.7);   /* 前三个数字是RGB颜色值，第四个是透明度 */
+    border-radius: 20px;
+    padding: 36px 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* 登录卡片宽度 */
+.auth-card-new.login-card {
+    max-width: 420px;            /* 可以自行调整 */
+}
+
+/* 注册卡片宽度 */
+.auth-card-new.register-card {
+    max-width: 380px;            /* 可以自行调整 */
+}
+
+/* ========== 登录页图片与卡片重叠（仅在登录页生效） ========== */
+
+/* 限定登录页的图片容器：利用负 margin-bottom 让图片向下侵入卡片 */
+.auth-center-container > .register-images {
+    position: relative;
+    z-index: 10;                /* 保证图片在卡片上方 */
+    text-align: center;
+    margin-bottom: -50px;       /* 👈 核心：负值越大，重叠越多 */
+}
+
+/* Logo 图片：可独立调整位置和大小 */
+.auth-center-container > .register-images .register-logo {
+    display: block;
+    max-width: 360px;           /* 宽度，可改 */
+    height: auto;
+    margin: 0 auto 8px auto;    /* 水平居中，底部与小猫图的间距 */
+    position: relative;         /* 开启微调 */
+     /*解开下面的注释并修改数值来微调位置 */
+     top: 70px;
+     left: 0px;
+}
+
+/* 小猫图片：可独立调整位置和大小 */
+.auth-center-container > .register-images .register-cat {
+    display: block;
+    max-width: 180px;           /* 宽度，可改 */
+    height: auto;
+    margin: 0 auto;
+    position: relative;
+     top: -80px;
+     left: 0px;
+}
+
+/* 卡片内的标题、副标题、表单、按钮、验证码等样式保持不变（之前已有定义） */
+/* 确保以下样式已经存在于你的 CSS 中，如果没有就补上： */
+.auth-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1C1C1E;
+    margin-bottom: 6px;
+}
+
+.auth-subtitle-new {
+    font-size: 14px;
+    color: #8E8E93;
+    margin-bottom: 28px;
+}
+
+.auth-form-new {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    background: #F8F8F8;
+    border: 1px solid #E5E5EA;
+    border-radius: 14px;
+    padding: 0 14px;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.input-group:focus-within {
+    border-color: #FF9F0A;
+    background: white;
+}
+
+.input-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    object-fit: contain;
+}
+
+.input-group input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 14px 0;
+    font-size: 15px;
+}
+
+.input-group input::placeholder {
+    color: #C7C7CC;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #8E8E93;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.forgot-pwd {
+    color: #FF8C00;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.btn-auth-main {
+    width: 90%;
+    padding: 15px;
+    background: linear-gradient(135deg, #FF9F0A, #FF8C00);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+    box-shadow: 0 6px 16px rgba(255,140,0,0.25);
+}
+
+.btn-auth-main:active {
+    transform: scale(0.98);
+}
+
+.auth-error-msg {
+    background: #FFF0F0;
+    color: #DC2626;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+.auth-switch-new {
+    text-align: center;
+    font-size: 13px;
+    color: #8E8E93;
+    margin-top: 20px;
+}
+
+.auth-switch-new a {
+    color: #FF8C00;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.captcha-box {
+    background: #FFF3E0;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #FF8C00;
+    cursor: pointer;
+    border: 1px dashed #FFB347;
+    white-space: nowrap;
+    margin-left: 8px;
+}
+
+/* 验证码输入框容器：确保内部元素不换行 */
+.input-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;          /* 强制一行内 */
+}
+
+/* 验证码输入框本身：限制宽度，给右侧盒子留空间 */
+.captcha-input {
+    flex: 1;
+    min-width: 0;               /* 允许输入框收缩 */
+    max-width: 60%;             /* 最多占容器的 60% 宽度 */
+}
+
+/* 验证码盒子：固定宽度，不随容器变化 */
+.captcha-box {
+    flex-shrink: 0;
+    margin-left: 6px;           /* 和输入框之间的间距 */
+    padding: 0 10px;
+}
+
+/* 让登录和注册的卡片宽度由自身控制，不再由内容撑大 */
+.auth-card-new.login-card {
+    width: 360px;            /* 固定登录卡片宽度 */
+    max-width: 90%;          /* 手机屏幕自动适配 */
+}
+
+.auth-card-new.register-card {
+    width: 360px;            /* 固定注册卡片宽度，和登录卡片保持一致 */
+    max-width: 90%;
+}
+
+/* 输入框不再撑满整个卡片，改为固定宽度 */
+.auth-card-new .input-group {
+    width: 100%;
+    max-width: 340px;        /* 输入框的最大宽度，可以改 */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 按钮也设置一个最大宽度，保持一致 */
+.auth-card-new .btn-auth-main {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ========== 11. 宠物页 ========== */
+.pet-status-card-new {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px 20px;
+    margin-top: 24px;
+}
+
+.pet-status-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #f0f0f0;
+    flex-shrink: 0;
+}
+
+.pet-status-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pet-status-right {
+    flex: 1;
+}
+
+.cat-stat-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.cat-stat-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cat-stat-label {
+    width: 50px;
+    font-size: 12px;
+    color: #6E6E73;
+    text-align: right;
+}
+
+.cat-stat-bar-bg {
+    flex: 1;
+    height: 8px;
+    background: #F0F0F0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.cat-stat-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+}
+
+.health-fill { background: #34C759; }
+.hunger-fill { background: #FFB347; }
+.affection-fill { background: #FF6B8A; }
+
+.cat-stat-value {
+    width: 28px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1C1C1E;
+}
+
+.notebook-card {
+    padding: 18px 16px;
+    margin-top: 14px;
+}
+
+.notebook-pages {
+    max-height: 260px;
+    overflow-y: auto;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.note-bubble-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.note-row-user { justify-content: flex-end; }
+.note-row-cat { justify-content: flex-start; }
+
+.note-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.note-avatar-cat { background: #FFF5E6; }
+.note-avatar-user { background: #007AFF; color: white; font-size: 14px; font-weight: 600; }
+
+.note-cat-img { width: 100%; height: 100%; object-fit: cover; }
+
+.note-bubble {
+    max-width: 75%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    position: relative;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.note-bubble-cat {
+    background: #F8F8F8;
+    color: #1C1C1E;
+}
+
+.note-bubble-user {
+    background: #07C160;
+    color: white;
+}
+
+.note-bubble-cat::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 10px;
+    width: 0; height: 0;
+    border: 8px solid transparent;
+    border-right-color: #F8F8F8;
+    border-left: 0;
+}
+
+.note-bubble-user::after {
+    content: '';
+    position: absolute;
+    right: -8px;
+    top: 10px;
+    width: 0; height: 0;
+    border: 8px solid transparent;
+    border-left-color: #07C160;
+    border-right: 0;
+}
+
+.note-message {
+    margin: 0 0 4px;
+}
+
+.note-time {
+    font-size: 10px;
+    color: #AEAEB2;
+    display: block;
+    text-align: right;
+}
+
+.note-bubble-user .note-time {
+    color: rgba(255,255,255,0.9);
+    opacity: 1;
+}
+
+.notebook-empty {
+    color: #8E8E93;
+    text-align: center;
+    font-size: 13px;
+}
+
+.backpack-card {
+    padding: 18px 16px;
+    margin-top: 14px;
+}
+
+.backpack-content {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.backpack-icon {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+}
+
+.backpack-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.backpack-items {
+    flex: 1;
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 4px 0;
+    -webkit-overflow-scrolling: touch;
+}
+
+.backpack-empty {
+    color: #8E8E93;
+    font-size: 13px;
+}
+
+.item-slot {
+    width: 56px;
+    height: 56px;
+    background: #f5f5f5;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.item-emoji { font-size: 28px; }
+.item-count {
+    position: absolute;
+    bottom: 4px;
+    right: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #1C1C1E;
+}
+
+.cat-anim-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.name-modal-card {
+    text-align: center;
+    padding: 28px 24px;
+}
+
+.name-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #E5E5EA;
+    border-radius: 14px;
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 16px;
+    outline: none;
+    background: #F8F8F8;
+}
+
+.name-input:focus {
+    border-color: #FF9F0A;
+    background: white;
+}
+
+/* ========== 12. 祝贺弹窗奖励卡片 ========== */
+.reward-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px 24px;
+    margin-top: -10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.reward-title {
+    font-size: 14px;
+    color: #8E8E93;
+    margin: 0 0 16px;
+    font-weight: 500;
+}
+
+.reward-details {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.reward-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.reward-label { font-size: 12px; color: #8E8E93; }
+.reward-value { font-size: 18px; font-weight: 700; color: #FF8C00; }
+
+.reward-btn {
+    width: 100%;
+    height: 46px;
+    background: linear-gradient(135deg, #FF9F0A, #FF8C00);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255,140,0,0.25);
+    transition: transform 0.1s;
+}
+
+.reward-btn:active { transform: scale(0.98); }
+
+/* ========== 13. 柱状图 ========== */
+.chart-container {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 140px;
+    margin: 16px 0 8px;
+    padding: 0 4px;
+}
+
+.chart-bar-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    max-width: 40px;
+}
+
+.chart-bar {
+    width: 100%;
+    max-width: 24px;
+    background: linear-gradient(180deg, #FFB347, #FF8C00);
+    border-radius: 6px 6px 0 0;
+    margin-top: auto;
+    position: relative;
+    min-height: 4px;
+    transition: height 0.3s ease;
+}
+
+.chart-bar-value {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 600;
+    color: #FF8C00;
+}
+
+.chart-bar-label {
+    font-size: 10px;
+    color: #8E8E93;
+    margin-top: 6px;
+    text-align: center;
+}
+
+/* ========== 14. 弹窗按钮组 ========== */
+.modal-btn-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    align-items: center;
+}
+
+.modal-btn-group .modal-btn {
+    flex: 1;
+    height: 46px;
+    border: none;
+    border-radius: 14px;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    line-height: 1;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.modal-btn-group .modal-btn-cancel { background: #F0F0F0; color: #6E6E73; }
+.modal-btn-group .modal-btn-primary {
+    background: linear-gradient(135deg, #FF9F0A, #FF8C00);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(255,140,0,0.2);
+}
+
+/* ========== 登录页图片卡片（透明容器） ========== */
+/* ========== 登录页三层重叠布局 ========== */
+
+/* 确保容器允许重叠内容可见 */
+.auth-center-container {
+    overflow: visible;
+}
+
+/* 所有图片卡片通用：透明、无背景、宽度由内容决定 */
+.auth-image-card {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    width: auto;                /* 取消固定宽度 */
+    max-width: none;            /* 允许超过之前的 300px */
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+/* 标题卡片：正常位置，让猫咪上来重叠一些 */
+.title-card {
+    margin-bottom: -120px;        /* 👈 负值让猫咪向上移动，猫咪顶部与标题底部重叠 */
+}
+
+/* 猫咪卡片：再向上移动，脚踩在登录卡片顶部 */
+.cat-card {
+    margin-top: 80px;               /* 保持 */
+    margin-bottom: -80px;        /* 👈 负值让登录卡片向上移动，猫咪脚与登录卡片顶部重叠 */
+}
+
+/* 登录卡片：配合猫咪重叠，可以适当微调 */
+.login-card {
+    margin-top: 40px;               /* 可以设负值进一步调整 */
+    position: relative;
+    z-index: 4;
+}
+
+/* 标题图片大小（单独控制） */
+.auth-title-img {
+    display: block;
+    width: 340px;               /* 👈 改成你想要的宽度 */
+    height: auto;
+    margin-top: -20px;           /* 居中 */
+}
+
+/* 小猫图片大小（单独控制） */
+.auth-cat-img {
+    display: block;
+    width: 220px;               /* 👈 改成你想要的宽度 */
+    height: auto;
+    margin-top: -70px;
+}
+
+
+/* 如果重叠顺序需要调整，可以加 z-index（数值越大越靠前） */
+.title-card {
+    position: relative;
+    z-index: 2;
+}
+.cat-card {
+    position: relative;
+    z-index: 3;
+}
+
+/* ========== 添加任务弹窗 / 编辑弹窗（恢复样式） ========== */
+
+/* 弹窗容器 */
+.add-task-modal {
+    max-width: 420px;
+    padding: 28px 24px 20px;
+    text-align: left;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.add-modal-title {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1C1C1E;
+    margin-bottom: 20px;
+}
+
+.add-task-modal .form-group {
+    margin-bottom: 16px;
+}
+
+.add-task-modal .form-group label {
+    display: block;
+    font-size: 13px;
+    color: #6E6E73;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.add-task-modal .form-group input,
+.add-task-modal .form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #E5E5EA;
+    border-radius: 14px;
+    font-size: 15px;
+    outline: none;
+    background: #F8F8F8;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.add-task-modal .form-group input:focus,
+.add-task-modal .form-group select:focus {
+    border-color: #FF9F0A;
+    background: white;
+}
+
+.add-task-modal .form-group select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238E8E93' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 12px 8px;
+    padding-right: 36px;
+    cursor: pointer;
+}
+
+/* 弹窗按钮组 */
+.modal-btn-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    align-items: center;
+}
+
+.modal-btn-group .modal-btn {
+    flex: 1;
+    height: 46px;
+    border: none;
+    border-radius: 14px;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    line-height: 1;
+    white-space: nowrap;
+    text-align: center;
+    text-decoration: none;
+}
+
+.modal-btn-group .modal-btn-cancel {
+    background: #F0F0F0;
+    color: #6E6E73;
+}
+
+.modal-btn-group .modal-btn-primary {
+    background: linear-gradient(135deg, #FF9F0A, #FF8C00);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(255,140,0,0.2);
+}
+
+/* ========== 弹窗按钮组（确保显示正常） ========== */
+
+/* 按钮容器 */
+.modal-btn-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    align-items: center;
+}
+
+/* 按钮共享样式 */
+.modal-btn-group .modal-btn-cancel,
+.modal-btn-group .modal-btn-primary {
+    flex: 1;
+    height: 46px;
+    border: none;
+    border-radius: 14px;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    line-height: 1;
+    white-space: nowrap;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* 取消按钮 */
+.modal-btn-group .modal-btn-cancel {
+    background: #F0F0F0;
+    color: #6E6E73;
+}
+
+/* 保存按钮 */
+.modal-btn-group .modal-btn-primary {
+    background: linear-gradient(135deg, #FF9F0A, #FF8C00);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(255,140,0,0.2);
+}
+
+/* 兼容旧版按钮类名 */
+.modal-btn-group .btn-cancel,
+.modal-btn-group .btn-primary {
+    flex: 1;
+    height: 46px;
+    border: none;
+    border-radius: 14px;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    line-height: 1;
+    white-space: nowrap;
+    text-align: center;
+    text-decoration: none;
+}
+
+.modal-btn-group .btn-cancel {
+    background: #F0F0F0;
+    color: #6E6E73;
+}
+
+.modal-btn-group .btn-primary {
+    background: linear-gradient(135deg, #FF9F0A, #FF8C00);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(255,140,0,0.2);
+}
+
+/* ========== 科目任务弹窗（固定头部和底部，中间可滚动） ========== */
+.subject-task-modal {
+    display: flex;
+    flex-direction: column;
+    max-height: 70vh;              /* 弹窗最高占屏幕70% */
+    padding: 20px 20px 12px 20px;
+    overflow: hidden;              /* 弹窗整体不滚动 */
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    text-align: left;
+}
+
+/* 标题：固定在顶部 */
+.subject-task-modal h3 {
+    flex-shrink: 0;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+/* 任务列表：中间区域，内容超出时自动滚动 */
+.subject-task-list {
+    flex: 1;
+    overflow-y: auto;
+    margin: 0 0 12px 0;
+    padding-right: 4px;
+}
+
+/* 关闭图标容器：固定在底部 */
+.task-modal-close {
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.close-icon {
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+}
+
+.close-icon:hover {
+    opacity: 0.8;
+}
+
+/* ========== 宠物页独立背景 ========== */
+body.pet-page {
+    background: url('/static/images/bg/room.png') no-repeat bottom center;
+    background-size: cover;
+}
+
+/* ========== 第一组卡片：日志记录 ========== */
+.pet-log-card {
+    background: rgba(255, 255, 255, 0.75); /* 半透明，可调节 */
+    border-radius: 18px;
+    padding: 14px 16px;
+    margin-top: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    max-height: 180px;
+    display: flex;
+    flex-direction: column;
+}
+
+.log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+}
+
+.log-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1C1C1E;
+}
+
+.log-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #4A4A4A;
+}
+
+.log-entry {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom: 0.5px solid rgba(0,0,0,0.05);
+}
+
+.log-time {
+    color: #8E8E93;
+    flex-shrink: 0;
+    font-size: 11px;
+}
+
+/* ========== 第二组卡片：小猫状态（全透明） ========== */
+.pet-status-window {
+    position: relative;
+    width: 100%;
+    padding-top: 100%; /* 1:1 方形区域 */
+    margin-bottom: 16px;
+}
+
+.pet-status-main-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.1));
+}
+
+.pet-status-overlay {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255,255,255,0.8);
+    padding: 4px 16px;
+    border-radius: 20px;
+    display: flex;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.cat-name-inline {
+    color: #1C1C1E;
+}
+
+.cat-level-inline {
+    color: #FF8C00;
+}
+
+/* ========== 第三组卡片：道具背包（保持之前的样式不变） ========== */
+.backpack-item-slot {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 16px;
+    /* ... 其它样式同上 ... */
+}
+
+/* ========== 宠物页全透明话语气泡 ========== */
+.pet-feedback-card {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0;
+    padding: 12px 20px;
+    margin-top: 16px;
+    margin-bottom: 0;
+    transition: opacity 0.3s;
+}
+
+.pet-feedback-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+/* ========== 独立房间页面 /room ========== */
+
+/* 页面背景：防止被全局body样式干扰 */
+body.room-page {
+    background: transparent;
+}
+
+/* 房间最外层容器：固定覆盖整个屏幕，不可滚动 */
+.room-full {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;            /* 禁止整体滚动 */
+}
+
+/* 房间背景图：充满屏幕 */
+.room-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('/static/images/bg/room.png') no-repeat center center;
+    background-size: cover;      /* 图片裁剪以填满屏幕 */
+}
+
+/* 房间内容层：负责垂直排列内部元素（猫、背包） */
+.room-content {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;      /* 垂直方向排列 */
+    align-items: center;         /* 水平居中 */
+    justify-content: space-between; /* 上下两端对齐：猫在顶部，背包在底部 */
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* 关闭按钮：固定在右上角 */
+.room-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 36px;
+    height: 36px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 22px;
+    text-decoration: none;
+    z-index: 10;                 /* 确保在最上层 */
+}
+
+/* ========== 顶部状态卡片组 ========== */
+.room-top-stats {
+    position: absolute;            /* 固定在顶部 */
+    top: 20px;                     /* 👈 1. 离屏幕顶部的距离 */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;                     /* 👈 2. 三个卡片之间的间距 */
+    z-index: 10;
+}
+
+/* 单个状态卡片：半透明白色底 */
+.top-stat-card {
+    background: rgba(255, 255, 255, 0.7);   /* 👈 3. 半透明白色，最后一个值调透明度 */
+    border-radius: 16px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    min-width: 110px;              /* 👈 4. 卡片最小宽度 */
+}
+
+.top-stat-emoji {
+    font-size: 18px;
+}
+
+.top-stat-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.top-stat-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.4s ease;
+}
+
+.top-stat-value {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1C1C1E;
+    min-width: 22px;
+    text-align: right;
+}
+
+/* ========== 1. 小猫展示区 ========== */
+.room-cat-area {
+    text-align: center;
+    margin-top: 300px;            /* 👈 1. 控制猫咪整体离屏幕顶部的距离 */
+}
+
+/* 猫咪图片 */
+.room-cat-img {
+    width: 220px;                /* 👈 2. 猫咪图片大小 */
+    height: auto;
+    border-radius: 20px;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2));
+}
+
+
+/* 猫咪状态条（健康/饱腹/好感）容器 */
+.room-cat-stats {
+    margin-top: 12px;            /* 👈 4. 状态条与名字的间距 */
+    width: 260px;                /* 👈 5. 状态条的宽度 */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ========== 2. 背包道具区 ========== */
+.room-backpack {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 0px; /* 👈 整体离底部距离 */
+    background: rgba(255, 255, 255, 0.8);  /* 👈 确认这一行存在 */
+    border-radius: 20px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+/* 空槽位：虚线边框，半透明提示 */
+.empty-slot {
+    border: 2px dashed rgba(0, 0, 0, 0.1);
+    box-shadow: none;
+}
+
+/* 左侧门卡片容器 */
+.backpack-door {
+    flex-shrink: 0;
+}
+
+/* 白色正方形衬底（门和道具共用） */
+.square-card {
+    width: 68px;
+    height: 68px;
+    background: white;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    flex-shrink: 0;
+}
+
+/* 门图片填满衬底 */
+.door-img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+}
+
+/* 道具列表容器 */
+.backpack-items-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    flex: 1;
+    padding: 4px 0;
+}
+
+/* 背包标题栏 */
+.backpack-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.backpack-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1C1C1E;
+}
+
+/* 道具滚动列表 */
+.backpack-items-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;            /* 允许左右滑动 */
+    padding: 4px 0;
+}
+
+/* 单个道具槽（白色圆角正方形） */
+.backpack-item-slot {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    cursor: pointer;
+    position: relative;
+}
+
+/* 道具表情或图标 */
+.backpack-item-emoji {
+    font-size: 32px;
+}
+
+.backpack-item-count {
+    position: absolute;
+    bottom: 2px;
+    right: 4px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: 8px;
+}
+
+.backpack-empty {
+    color: #8E8E93;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* 心情气泡：相对于 room-content 定位，浮在猫咪上方 */
+.mood-bubble {
+    position: absolute;
+    top: 180px;                  /* 👈 调整这个值，让气泡正好出现在猫咪头顶 */
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    color: #333;
+    padding: 10px 16px;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    font-size: 14px;
+    line-height: 1.5;
+    z-index: 20;
+    display: inline-block;
+    white-space: normal;
+    max-width: 80%;
+    width: auto;
+    word-break: break-word;
+}
+
+/* 气泡下方小三角 */
+.mood-bubble::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border: 8px solid transparent;
+    border-top-color: white;
+}
+
+/* 猫咪图片容器和图片本身的过渡效果 */
+.room-cat-area {
+    position: relative;
+    overflow: hidden;
+}
+
+.room-cat-img {
+    transition: opacity 0.4s ease-in-out;
+    opacity: 1;
+}
+
+/* 图片隐藏时的状态（用于淡出） */
+.room-cat-img.fade-out {
+    opacity: 0;
+}
+/* 道具图标 */
+.backpack-item-img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+/* 学习独立页面背景 */
+body.study-full-page {
+    background: transparent;
+}
+
+/* 关闭按钮复用 room-close-btn 样式 */
+
+
+/* ========== 成就页面 ========== */
+.achievement-card {
+    padding: 20px 16px;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.achievement-card-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #1C1C1E;
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+.card-placeholder {
+    font-size: 13px;
+    color: #8E8E93;
+    padding: 24px 0;
+}
+
+/* 里程碑行 */
+.milestone-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.milestone-item {
+    flex-shrink: 0;
+    width: 100px;
+    background: #F8F8F8;
+    border-radius: 16px;
+    padding: 14px 10px;
+    text-align: center;
+}
+
+.milestone-item.locked {
+    opacity: 0.55;
+    filter: grayscale(0.8);
+}
+
+.milestone-icon {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.milestone-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1C1C1E;
+    display: block;
+}
+
+.milestone-desc {
+    font-size: 11px;
+    color: #8E8E93;
+    margin-top: 2px;
+    display: block;
+}
+
+.achievement-card.first-card {
+    margin-top: 20px;  /* 这个数字越大，卡片离屏幕顶端越远 */
+}
+
+.achievement-stat-item{
+    /*flex: 1;*/
+    /*background: transparent;*/
+    /*border-radius: 16px;*/
+    /*padding: 14px 10px;*/
+    /*text-align: center;*/
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);   /* 👈 改这里 */
+}
+
+
+
+/* 数据纵览四列 */
+.achievement-overview-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.overview-item {
+    flex: 1;
+    background: white;
+    border-radius: 16px;
+    padding: 14px 8px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.overview-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.overview-label {
+    font-size: 12px;
+    color: #8E8E93;
+}
+
+.overview-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1C1C1E;
+}
+
+.overview-value small {
+    font-size: 12px;
+    font-weight: 500;
+    color: #8E8E93;
+}
+
+/* 科目统计横向滑动 */
+.subject-scroll-row {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.subject-stat-item {
+    flex-shrink: 0;
+    min-width: 110px;
+    max-width: 130px;
+}
+
+/* 完成率文字 */
+.completion-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1C1C1E;
+    margin-top: 4px;
+}
+
+/* 完成率进度条 */
+.completion-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: #F0F0F0;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.completion-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+.bar-green { background: #34C759; }
+.bar-orange { background: #FFB347; }
+.bar-yellow { background: #FFD43B; }
+
+/* ========== 科目统计卡片2 相关样式 ========== */
+
+/* 标题行：左标题，右查看全部按钮 */
+.subject-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 查看全部按钮（纯文字，靠右） */
+.view-all-btn {
+    font-size: 12px;
+    color: #FF8C00;
+    cursor: pointer;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* 科目统计整体容器（如果有） */
+.subject-overview-container {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* 三个科目方块横向排列 */
+.subject-blocks-row {
+    flex: 1;
+    display: flex;
+    gap: 10px;
+}
+
+/* 每个科目的小方块 */
+.subject-block-item {
+    flex: 1;
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.subject-block-icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.subject-block-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1C1C1E;
+}
+
+.subject-block-hours {
+    font-size: 18px;
+    font-weight: 700;
+    color: #FF8C00;
+}
+
+.subject-block-hours small {
+    font-size: 11px;
+    font-weight: 500;
+    color: #8E8E93;
+}
+
+.subject-block-rate {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1C1C1E;
+}
+
+/* 完成率文字（小方块底部） */
+.completion-label {
+    font-size: 12px;
+    color: #8E8E93;
+    margin-top: 2px;
+}
+
+/* 进度条 */
+.completion-bar-bg {
+    width: 100%;
+    height: 5px;
+    background: #F0F0F0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.completion-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+}
+
+/* ========== 弹窗内样式 ========== */
+
+/* 弹窗中横排科目列表（去进度条，仅图标、名称、完成率） */
+.modal-subject-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.modal-subject-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #F8F8F8;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.modal-subject-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.modal-subject-name {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1C1C1E;
+}
+
+.modal-subject-rate {
+    font-size: 16px;
+    font-weight: 700;
+    color: #FF8C00;
+}
+
+/* 弹窗内关闭按钮区域 */
+.task-modal-close {
+    text-align: center;
+}
+
+.close-icon {
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+}
+
+.close-icon:hover {
+    opacity: 0.8;
+}
+
+/* 弹窗中科目统计小卡片（相对定位，用于放置进度条） */
+.modal-subject-item {
+    position: relative;
+    overflow: hidden;            /* 确保进度条不超出圆角 */
+}
+
+/* 从右往左生长的进度条（叠在卡片底部） */
+.modal-subject-item::before {
+    content: '';
+    position: absolute;
+    right: 0;                    /* 从右侧开始 */
+    top: 0;
+    height: 100%;
+    width: var(--progress);      /* 使用 CSS 变量 */
+    background: rgba(52, 199, 89, 0.15);   /* 浅绿色半透明 */
+    border-radius: 12px;         /* 与卡片圆角一致 */
+    z-index: 0;                  /* 放在文字下方 */
+    transition: width 0.3s ease;
+}
+
+/* 确保文字在进度条上方 */
+.modal-subject-icon,
+.modal-subject-name,
+.modal-subject-rate {
+    position: relative;
+    z-index: 1;
+}

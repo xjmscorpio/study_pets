@@ -1,0 +1,24 @@
+{% set active_page = active_page|default('home') %}
+
+<nav class="bottom-nav-card">
+    <a href="{{ url_for('home') }}" class="nav-item {% if active_page == 'home' %}active{% endif %}">
+        <img src="{{ url_for('static', filename='images/icon/nav/nav_home.png') }}" alt="首页" class="nav-icon-img">
+        <span class="nav-label">首页</span>
+    </a>
+    <a href="{{ url_for('tasks') }}" class="nav-item {% if active_page == 'tasks' %}active{% endif %}">
+        <img src="{{ url_for('static', filename='images/icon/nav/nav_task.png') }}" alt="任务" class="nav-icon-img">
+        <span class="nav-label">任务</span>
+    </a>
+<!--    <a href="{{ url_for('study') }}" class="nav-item {% if active_page == 'study' %}active{% endif %}">-->
+<!--        <img src="{{ url_for('static', filename='images/nav_study.png') }}" alt="学习" class="nav-icon-img">-->
+<!--        <span class="nav-label">学习</span>-->
+<!--    </a>-->
+    <a href="{{ url_for('achievements') }}" class="nav-item {% if active_page == 'achievements' %}active{% endif %}">
+        <img src="{{ url_for('static', filename='images/icon/nav/nav_achievement.png') }}" alt="成就" class="nav-icon-img">
+        <span class="nav-label">成就</span>
+    </a>
+    <a href="{{ url_for('profile') }}" class="nav-item {% if active_page == 'profile' %}active{% endif %}">
+        <img src="{{ url_for('static', filename='images/icon/nav/nav_profile.png') }}" alt="我的" class="nav-icon-img">
+        <span class="nav-label">我的</span>
+    </a>
+</nav>

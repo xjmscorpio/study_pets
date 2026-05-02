@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>登录 - 猫咪伴学</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+    <div class="auth-center-container">
+
+        <!-- 标题图片卡片 -->
+        <div class="auth-image-card title-card">
+            <img src="{{ url_for('static', filename='images/title.png') }}" alt="猫咪伴学" class="auth-title-img">
+        </div>
+
+        <!-- 小猫图片卡片（脚踩在登录卡片上） -->
+        <div class="auth-image-card cat-card">
+            <img src="{{ url_for('static', filename='images/cat.png') }}" alt="小猫" class="auth-cat-img">
+        </div>
+
+        <!-- 登录卡片 -->
+        <div class="auth-card-new login-card">
+            <form method="POST" class="auth-form-new">
+                <div class="input-group">
+                    <img src="{{ url_for('static', filename='images/username.png') }}" alt="" class="input-icon">
+                    <input type="text" name="username" placeholder="请输入用户名" required>
+                </div>
+                <div class="input-group">
+                    <img src="{{ url_for('static', filename='images/password.png') }}" alt="" class="input-icon">
+                    <input type="password" name="password" placeholder="请输入密码" required>
+                </div>
+                <div class="form-options">
+                    <label class="remember-me"><input type="checkbox"> 记住我</label>
+                    <a href="#" class="forgot-pwd">忘记密码？</a>
+                </div>
+                <button type="submit" class="btn-auth-main">登 录</button>
+            </form>
+            {% if error %}
+            <div class="auth-error-msg">{{ error }}</div>
+            {% endif %}
+            <p class="auth-switch-new">还没有账号？<a href="{{ url_for('register') }}">立即注册</a></p>
+        </div>
+    </div>
+</body>
+</html>

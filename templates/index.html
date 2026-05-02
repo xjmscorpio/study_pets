@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>猫咪伴学</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <div class="app-content">
+            <main class="main-content">
+                <!-- 顶部区域 -->
+                <div class="top-area">
+                    <div class="top-user-info">
+                        <div class="top-avatar">
+                            {% if user.avatar and user.avatar != 'default' %}
+                            <img src="{{ url_for('static', filename='avatars/' + user.avatar) }}" alt="头像" class="avatar-img" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                            {% else %}
+                            {{ user.nickname[0] if user.nickname else '学' }}
+                            {% endif %}
+                        </div>
+                        <div class="top-text">
+                            <div class="top-name">{{ (user.nickname or '学') + '同学' }}</div>
+                            <div class="top-encourage">{{ user.grade or '加油向上' }}</div>
+                        </div>
+                    </div>
+
+                    <!-- 签到卡片 -->
+                    <div class="card-base points-card" id="checkinCard" onclick="doCheckin()" style="cursor: pointer;">
+                        <img src="{{ url_for('static', filename='images/check_in.png') }}" alt="签到" class="prize-icon">
+                        <span class="points-value" id="checkinBtnText">签到</span>
+                    </div>
+                </div>
+
+                <!-- 猫咪伴学卡片 -->
+                <div class="card-base pet-card-new" onclick="location.href='{{ url_for('room') }}'" style="cursor: pointer;">
+                    <div class="pet-new-left">
+                        <h2 class="pet-new-name">伴伴</h2>
+                        <div class="pet-hearts">
+                            <span class="heart-item">健康度: {{ '❤️❤️❤️' if cat.health >= 90 else ('❤️❤️' if cat.health >= 70 else '❤️') }}</span>
+                            <span class="heart-item">饥饿度: {{ '🍖🍖🍖' if cat.hunger >= 90 else ('🍖🍖' if cat.hunger >= 70 else '🍖') }}</span>
+                            <span class="heart-item">好感度: {{ '💕💕💕' if cat.affection >= 90 else ('💕💕' if cat.affection >= 70 else '💕') }}</span>
+                        </div>
+                        <div class="pet-new-motto">
+                            <span style="color: #FF8C00; font-size: 12px; cursor: pointer;">查看伴伴的状态 ›</span>
+                        </div>
+                    </div>
+                    <div class="pet-new-right">
+                        <img src="{{ url_for('static', filename='images/cat.png') }}" alt="伴伴" class="pet-float-img">
+                    </div>
+                </div>
+
+                <!-- 数据概览卡片 -->
+                <div class="card-base stats-card">
+                    <div class="stats-row new-stats-row">
+                        <div class="stat-item-horizontal">
+                            <img src="{{ url_for('static', filename='images/icon_time.png') }}" alt="时长" class="stat-icon-left">
+                            <div class="stat-text-group">
+                                <span class="stat-category">学习时长</span>
+                                <span class="stat-value">{{ today_hours }} <small>h</small></span>
+                                <span class="stat-label">今日时长</span>
+                            </div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item-horizontal">
+                            <img src="{{ url_for('static', filename='images/icon_done.png') }}" alt="完成" class="stat-icon-left">
+                            <div class="stat-text-group">
+                                <span class="stat-category">完成任务</span>
+                                <span class="stat-value">{{ today_done }} <small>个</small></span>
+                                <span class="stat-label">今日完成</span>
+                            </div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item-horizontal">
+                            <img src="{{ url_for('static', filename='images/icon_streak.png') }}" alt="打卡" class="stat-icon-left">
+                            <div class="stat-text-group">
+                                <span class="stat-category">打卡天数</span>
+                                <span class="stat-value">{{ streak_days }} <small>天</small></span>
+                                <span class="stat-label">连续打卡</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 推荐任务卡片 -->
+                <div class="card-base subject-section">
+                    <div class="section-header">
+                        <span class="section-title">快速开始</span>
+                        <a href="{{ url_for('tasks') }}" class="edit-link">全部任务</a>
+                    </div>
+                    {% if recommended_tasks %}
+                    <div class="recommend-list">
+                        {% for task in recommended_tasks %}
+                        <div class="recommend-item">
+                            <div class="recommend-left">
+                                <div class="recommend-icon-wrapper">
+                                    <img src="{{ url_for('static', filename='images/subject/' + task.icon_file + '.png') }}"
+                                         alt="{{ task.subject }}"
+                                         class="recommend-icon-img"
+                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <span class="recommend-icon-emoji" style="display:none;">{{ task.icon }}</span>
+                                </div>
+                                <div class="recommend-info">
+                                    <span class="recommend-name">{{ task.subject }} · {{ task.task_name }}</span>
+                                    <span class="recommend-time">{{ task.target_minutes }}分钟</span>
+                                </div>
+                            </div>
+                            <a href="{{ url_for('study', task_id=task.id) }}" class="btn-recommend-start">开始</a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="empty-today-card">
+                        <p>还没有学习任务，去<a href="{{ url_for('tasks') }}">任务页面</a>添加吧～</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </main>
+        </div>
+
+        {% set active_page = 'home' %}
+        {% include '_nav.html' %}
+    </div>
+
+    {% include '_congrats_modal.html' %}
+
+    <script>
+        // 根据后端传来的签到状态初始化
+        let checkinDone = {{ 'true' if already_checked else 'false' }};
+        if (checkinDone) {
+            document.getElementById('checkinBtnText').textContent = '已签到';
+            document.getElementById('checkinCard').style.opacity = '0.6';
+            document.getElementById('checkinCard').style.cursor = 'default';
+        }
+
+        async function doCheckin() {
+            if (checkinDone) {
+                alert('今天已经签到过啦，明天再来吧～');
+                return;
+            }
+            const btnText = document.getElementById('checkinBtnText');
+            btnText.textContent = '签到中…';
+
+            try {
+                const res = await fetch('/api/checkin', { method: 'POST' });
+                const data = await res.json();
+                if (data.success) {
+                    showRewardModal(data.loot_name, data.is_rare, data.affection_gain);
+                    checkinDone = true;
+                    btnText.textContent = '已签到';
+                    document.getElementById('checkinCard').style.opacity = '0.6';
+                    document.getElementById('checkinCard').style.cursor = 'default';
+                } else {
+                    alert(data.error || '签到失败');
+                    btnText.textContent = '签到';
+                }
+            } catch (err) {
+                alert('网络开小差了～');
+                btnText.textContent = '签到';
+            }
+        }
+
+        function showRewardModal(lootName, isRare, affectionGain) {
+            const modal = document.getElementById('congratsModal');
+            document.getElementById('rewardExp').textContent = isRare ? '⭐ 稀有道具：' + lootName : (lootName || '无');
+            document.getElementById('rewardMood').textContent = '+' + affectionGain;
+            const img = document.getElementById('congratsImage');
+            if (img) {
+                img.src = "{{ url_for('static', filename='images/welcome_back.png') }}";
+            }
+            modal.style.display = 'flex';
+            document.getElementById('congratsCloseBtn').onclick = function() {
+                modal.style.display = 'none';
+            };
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>学习计时 - 学习宠物</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="study-page">
+    <div class="app-shell">
+        <div class="app-content">
+            <main class="study-main">
+
+                <!-- ========== 第一栏：文字信息 ========== -->
+                <div class="study-info-area">
+                    <h1 class="study-main-title">旧版专注学习</h1>
+                    <p class="study-sub-info">
+                        {% if task %}
+                        {{ task.subject }} · {{ task.task_name }} ｜ 预计 {{ task.target_minutes }} 分钟
+                        {% else %}
+                        请从任务页面选择学习任务
+                        {% endif %}
+                    </p>
+                </div>
+
+                <!-- ========== 第二栏：计时盘 ========== -->
+                <div class="study-clock-area">
+                    <div class="clock-ring-container">
+                        <svg class="clock-ring" viewBox="0 0 200 200">
+                            <!-- 默认绿色轨道 -->
+                            <circle cx="100" cy="100" r="90"
+                                    fill="none" stroke="#43e0a9" stroke-width="12"/>
+                            <!-- 走过的蓝色进度 -->
+                            <circle id="progressRing" cx="100" cy="100" r="90"
+                                    fill="none" stroke="url(#blueGradient)" stroke-width="12"
+                                    stroke-linecap="round"
+                                    stroke-dasharray="565.49" stroke-dashoffset="565.49"
+                                    transform="rotate(-90 100 100)"/>
+                            <defs>
+                                <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#007AFF"/>
+                                    <stop offset="100%" stop-color="#00C6FF"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+
+                        <!-- 表盘中央内容 -->
+                        <div class="clock-center">
+                            <p class="clock-label">学习计时</p>
+                            <p class="clock-time" id="timerDisplay">00:00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== 第三栏：按钮 ========== -->
+                <div class="study-btn-area">
+                    <button class="study-action-btn" id="btnAction" onclick="toggleTimer()">
+                        开始学习
+                    </button>
+                </div>
+
+                <!-- ========== 第四栏：激励语 ========== -->
+                <div class="study-motto-area">
+                    <p class="study-motto-text">专注学习，时间会给你最好的回报</p>
+                </div>
+
+            </main>
+        </div>
+
+        {% set active_page = 'study' %}
+        {% include '_nav.html' %}
+    </div>
+
+    {% include '_congrats_modal.html' %}
+
+    <script>
+        let timer = null;
+        let seconds = 0;
+        let isRunning = false;
+        const targetSeconds = {{ task.target_minutes if task else 20 }} * 60;
+        const taskId = {{ task.id if task else 0 }};
+        const circumference = 2 * Math.PI * 90;
+
+        document.getElementById('progressRing').style.strokeDashoffset = circumference;
+
+        function updateDisplay() {
+            const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+            const secs = String(seconds % 60).padStart(2, '0');
+            document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+            const progress = Math.min(seconds / targetSeconds, 1);
+            document.getElementById('progressRing').style.strokeDashoffset = circumference * (1 - progress);
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('btnAction');
+
+            if (!isRunning) {
+                if (taskId === 0) {
+                    window.location.href = "{{ url_for('tasks') }}";
+                    return;
+                }
+                isRunning = true;
+                btn.textContent = '停止计时';
+                btn.classList.add('is-running');
+                lockUI();
+                timer = setInterval(() => {
+                    seconds++;
+                    updateDisplay();
+                }, 1000);
+            } else {
+                stopTimer();
+            }
+        }
+
+        function stopTimer() {
+            clearInterval(timer);
+            isRunning = false;
+            unlockUI();
+
+            const btn = document.getElementById('btnAction');
+
+            fetch('/api/complete-study', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ task_id: taskId, duration: seconds })
+            })
+            .then(r => r.json())
+            .then(d => {
+                const rewardEl = document.getElementById('rewardExp');
+                rewardEl.textContent = d.loot_name || '神秘礼物';
+                if (d.is_rare) {
+                    rewardEl.style.color = '#B8860B';
+                    rewardEl.style.fontWeight = '800';
+                    rewardEl.textContent = '⭐ 稀有道具：' + d.loot_name;
+                } else {
+                    rewardEl.style.color = '';
+                    rewardEl.style.fontWeight = '';
+                }
+                document.getElementById('rewardMood').textContent = '+' + d.mood_earned;
+                document.getElementById('congratsModal').style.display = 'flex';
+
+                // 重置按钮状态
+                btn.textContent = '开始学习';
+                btn.classList.remove('is-running');
+            })
+            .catch(err => console.error(err));
+        }
+
+        function closeCongratsModal() {
+            document.getElementById('congratsModal').style.display = 'none';
+            window.location.href = "{{ url_for('tasks') }}";
+        }
+
+        function lockUI() {
+            const nav = document.querySelector('.bottom-nav-card');
+            if (nav) nav.style.pointerEvents = 'none';
+        }
+
+        function unlockUI() {
+            const nav = document.querySelector('.bottom-nav-card');
+            if (nav) nav.style.pointerEvents = '';
+        }
+    </script>
+</body>
+</html>
